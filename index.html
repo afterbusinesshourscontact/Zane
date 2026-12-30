@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZaneReviews — ZR-1 Link-in-Bio &amp; The Handy Toolkit</title>
+  <title>ZaneReviews — ZR-1 Links &amp; The Handy Guide</title>
 
   <!-- Fonts: Pixelify Sans (TP-7 pixel display) + Space Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,7 +84,7 @@
       }
     }
 
-    /* Top nav dark-to-orange gradient pill (matches NEWS pill in reference) */
+    /* Top nav dark-to-orange gradient pill */
     .pill-grad-orange {
       background: linear-gradient(108deg, #121212 42%, #ff7417 100%);
       color: #ffffff;
@@ -167,7 +167,6 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      image-rendering: auto;
       filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.28));
     }
 
@@ -186,35 +185,6 @@
     .acc-plus {
       transition: transform 0.2s ease;
     }
-
-    /* Custom industrial range slider */
-    input[type='range'].zr-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 4px;
-      background: #d4d4d2;
-      border-radius: 999px;
-      outline: none;
-    }
-    input[type='range'].zr-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #121212;
-      border: 2px solid #ff8c2a;
-      cursor: pointer;
-    }
-    input[type='range'].zr-slider::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #121212;
-      border: 2px solid #ff8c2a;
-      cursor: pointer;
-    }
   </style>
 </head>
 <body class="antialiased p-2 sm:p-5 md:p-8 min-h-screen">
@@ -222,41 +192,35 @@
   <div class="app-shell max-w-[1220px] mx-auto p-2.5 sm:p-3.5">
 
     <!-- =========================================================
-         TOP PILL NAVIGATION BAR (TP-7 Reference Layout)
+         TOP PILL NAVIGATION BAR
          ========================================================= -->
     <header class="sticky top-2 z-50 mb-2.5 bg-white/95 backdrop-blur-md px-1 py-1 rounded-full">
       <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap">
-        <!-- Brand Logo Circle -->
         <a href="#top" class="nav-pill shrink-0 w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center font-pixel font-bold text-sm hover:bg-accent" title="ZaneReviews">
           ZR
         </a>
 
-        <!-- INFO (Light Gray Pill) -->
         <a href="#info" data-i18n="nav_info" class="nav-pill px-4 sm:px-5 h-10 rounded-full bg-[#e6e6e4] hover:bg-ink hover:text-white text-[10px] sm:text-[11px] font-bold tracking-widest uppercase flex items-center">
           INFO
         </a>
 
-        <!-- GUIDE (Black-to-Orange Gradient Pill) -->
         <a href="#vip" data-i18n="nav_guide" class="nav-pill pill-grad-orange px-4 sm:px-5 h-10 rounded-full text-[10px] sm:text-[11px] font-bold tracking-widest uppercase flex items-center">
           GUIDE
         </a>
 
-        <!-- LINKS (Solid Orange Pill) -->
         <a href="#links" data-i18n="nav_links" class="nav-pill px-4 sm:px-6 h-10 rounded-full bg-accent hover:bg-accentWarm text-ink text-[10px] sm:text-[11px] font-bold tracking-widest uppercase flex items-center">
           LINKS
         </a>
 
-        <!-- Wide Dashed Center Pill -->
         <a href="#links" data-i18n="nav_all" class="nav-pill hidden md:flex flex-1 h-10 rounded-full border border-dashed border-ink/60 hover:border-ink hover:bg-paper text-[10px] font-bold tracking-[0.14em] uppercase items-center justify-center">
-          DISCOVER ALL PICKS
+          SEE ALL MY PICKS
         </a>
 
-        <!-- VIP (Solid Black Pill) -->
         <a href="#vip" data-i18n="nav_vip" class="nav-pill px-5 sm:px-7 h-10 rounded-full bg-ink hover:bg-accent text-white text-[10px] sm:text-[11px] font-bold tracking-widest uppercase flex items-center ml-auto sm:ml-0">
-          VIP
+          E-BOOK
         </a>
 
-        <!-- Language Selector Circle -->
+        <!-- Language Selector (for non-English speakers) -->
         <div class="relative shrink-0">
           <select
             id="lang-select"
@@ -266,12 +230,12 @@
           >
             <option value="en">EN</option>
             <option value="es">ES</option>
+            <option value="pt">PT</option>
             <option value="fr">FR</option>
             <option value="de">DE</option>
-            <option value="pt">PT</option>
+            <option value="ru">RU</option>
             <option value="ja">JA</option>
             <option value="zh">ZH</option>
-            <option value="sv">SV</option>
           </select>
         </div>
       </nav>
@@ -279,13 +243,11 @@
 
     <!-- =========================================================
          HERO SECTION — TP-7 DIAGONAL LIGHT BEAM & PIXEL TYPOGRAPHY
-         (Center kept open for upcoming product)
          ========================================================= -->
     <section id="top" class="hero-frame relative rounded-[22px] sm:rounded-[26px] overflow-hidden px-5 sm:px-10 pt-8 pb-7 sm:pt-10 sm:pb-9 min-h-[480px] sm:min-h-[540px] flex flex-col justify-between">
 
-      <!-- Top Row: Giant Pixel Letters + Top-Right Spec Paragraph -->
+      <!-- Top Row: Giant Pixel Letters + Top-Right Intro -->
       <div class="relative flex flex-col lg:flex-row items-start justify-between gap-6">
-        <!-- Oversized Pixel Letters ZR - 1 -->
         <div class="flex items-start justify-between w-full lg:w-auto lg:gap-48 xl:gap-60 select-none pt-1">
           <div class="hero-letter text-[110px] sm:text-[165px] lg:text-[210px] text-ink z-10">
             ZR
@@ -295,28 +257,26 @@
           </div>
         </div>
 
-        <!-- Top-Right Micro Spec Block + Dashed Play/Scroll Circle -->
         <div class="flex flex-col items-start lg:items-end justify-between gap-8 lg:max-w-[260px] z-30 pt-1">
           <div class="text-[9.5px] leading-[1.55] uppercase tracking-[0.06em] text-ink/85 lg:text-right">
-            <div class="font-bold" data-i18n="hero_status">UPDATED 2026</div>
-            <div class="mt-1">ZR-1 // ZANEREVIEWS</div>
-            <div data-i18n="hero_left_title">HARDWARE LAB &amp; LINKS</div>
-            <div data-i18n="hero_left_sub">TESTED GEAR. ZERO FLUFF.</div>
+            <div class="font-bold">ZANEREVIEWS // 2026</div>
+            <div class="mt-1" data-i18n="hero_top_desc">
+              MY PERSONAL SETUP, TRUSTED LINKS AND FREE USER GUIDE FOR THE HANDY.
+            </div>
           </div>
 
-          <!-- Dashed Circular Action Button (TP-7 style) -->
           <a
             href="#vip"
-            aria-label="Unlock Guide"
+            aria-label="Get Free Guide"
             class="nav-pill w-12 h-12 rounded-full border border-dashed border-ink/60 hover:border-ink hover:bg-white/50 flex items-center justify-center text-ink text-xs self-start lg:self-center"
-            title="Unlock Free Guide"
+            title="Get Free Guide"
           >
             ▶
           </a>
         </div>
       </div>
 
-      <!-- Center Floating Product Showcase (Overlaps ZR & 1 on desktop, TP-7 style) -->
+      <!-- Center Floating Product Showcase (2.2s pixel-blur transition) -->
       <div class="lg:absolute lg:inset-0 flex items-center justify-center pointer-events-none z-20 my-2 lg:my-0">
         <div id="hero-showcase" class="hero-showcase">
           <div class="hero-slide active">
@@ -331,34 +291,34 @@
         </div>
       </div>
 
-      <!-- Horizontal Spec Strip (TP-7 style spaced metadata) -->
+      <!-- Horizontal Spec Strip -->
       <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 py-3 text-[9.5px] uppercase tracking-[0.08em] text-ink/80 font-bold">
-        <span>ZR-1 // 2026</span>
-        <span data-i18n="hero_status">UPDATED 2026</span>
-        <span>TESTED GEAR</span>
-        <span>FUNSCRIPTS</span>
-        <span>RIGS &amp; LUBE</span>
-        <span class="sm:text-right" data-i18n="hero_right_sub">INTERACTIVE TOOLKIT</span>
+        <span>THE HANDY</span>
+        <span>ORIGINAL LUBE</span>
+        <span>SLEEVES</span>
+        <span>DESK MOUNTS</span>
+        <span>SCRIPT SITES</span>
+        <span class="sm:text-right" data-i18n="hero_strip_end">FREE E-BOOK</span>
       </div>
 
-      <!-- Bottom Two-Column Spec & CTA Row -->
+      <!-- Bottom Spec & CTA Row -->
       <div id="info" class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-end pt-3 text-[9.5px] leading-[1.6] uppercase tracking-[0.06em]">
         <div class="text-ink/85">
-          <div class="font-bold text-ink" data-i18n="hero_left_title">HARDWARE LAB &amp; LINKS</div>
-          <div class="mt-0.5" data-i18n="hero_left_sub">TESTED GEAR. ZERO FLUFF.</div>
+          <div class="font-bold text-ink" data-i18n="hero_left_title">WHAT I ACTUALLY USE</div>
+          <div class="mt-0.5" data-i18n="hero_left_sub">EVERYTHING I RECOMMEND IN MY VIDEOS, IN ONE PLACE.</div>
         </div>
 
         <div class="flex sm:justify-center">
           <a href="#vip" data-i18n="hero_cta" class="nav-pill inline-flex items-center gap-2 bg-ink text-white hover:bg-accent rounded-full px-5 py-2.5 text-[10px] font-bold tracking-[0.14em]">
-            UNLOCK FREE GUIDE ↓
+            GET FREE GUIDE ↓
           </a>
         </div>
 
         <div class="sm:text-right text-ink/85">
-          <div>• FUNSCRIPTS</div>
-          <div>• RIGS &amp; DESK MOUNTS</div>
-          <div>• WATER-BASED LUBE</div>
-          <div data-i18n="hero_right_sub">• INTERACTIVE TOOLKIT</div>
+          <div data-i18n="hero_b1">• QUICKSTART CHECKLIST</div>
+          <div data-i18n="hero_b2">• SLEEVE &amp; LUBE PICKS</div>
+          <div data-i18n="hero_b3">• SCRIPT &amp; VR LIBRARIES</div>
+          <div data-i18n="hero_b4">• FIXES FOR COMMON ISSUES</div>
         </div>
       </div>
     </section>
@@ -369,62 +329,60 @@
     <section id="links" class="mt-3 rounded-[22px] sm:rounded-[26px] bg-paper p-5 sm:p-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <div class="text-[9.5px] font-bold tracking-[0.16em] text-accent uppercase">[01] CURATED HUB</div>
+          <div class="text-[9.5px] font-bold tracking-[0.16em] text-accent uppercase" data-i18n="links_tag">[01] MY LINKS</div>
           <h2 class="font-pixel text-3xl sm:text-4xl font-bold tracking-tight mt-0.5" data-i18n="links_title">ZANE'S PICKS</h2>
         </div>
 
-        <!-- Filter Pills -->
         <div class="flex flex-wrap gap-1.5" id="link-filters">
           <button onclick="filterLinks('all', this)" class="filter-btn active px-4 py-1.5 rounded-full bg-ink text-white text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="f_all">ALL</button>
           <button onclick="filterLinks('gear', this)" class="filter-btn px-4 py-1.5 rounded-full bg-white border border-ink/15 text-ink hover:border-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="f_gear">GEAR</button>
           <button onclick="filterLinks('sites', this)" class="filter-btn px-4 py-1.5 rounded-full bg-white border border-ink/15 text-ink hover:border-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="f_sites">SITES</button>
-          <button onclick="filterLinks('care', this)" class="filter-btn px-4 py-1.5 rounded-full bg-white border border-ink/15 text-ink hover:border-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="f_care">CARE</button>
+          <button onclick="filterLinks('essentials', this)" class="filter-btn px-4 py-1.5 rounded-full bg-white border border-ink/15 text-ink hover:border-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="f_essentials">ESSENTIALS</button>
         </div>
       </div>
 
-      <!-- Compact Grid of Affiliate Placeholders -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="links-grid">
         <a href="#affiliate-the-handy" data-cat="gear" class="link-card group bg-white border border-ink/12 hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
           <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-muted">
             <span>GEAR // #01</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-accent text-ink">MAIN PICK</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-accent text-ink" data-i18n="badge_main">MAIN PICK</span>
           </div>
           <div class="mt-3">
             <div class="font-pixel text-xl font-bold group-hover:text-accent transition-colors">THE HANDY</div>
-            <div class="text-[10px] text-muted mt-0.5 uppercase">Best automated stroker</div>
+            <div class="text-[10px] text-muted mt-0.5 uppercase" data-i18n="card1_sub">My #1 everyday device</div>
           </div>
           <div class="mt-4 pt-3 border-t border-dashed border-ink/20 flex items-center justify-between text-[10px] font-bold uppercase">
-            <span>[YOUR LINK]</span>
+            <span data-i18n="card_cta">VIEW PICK</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </a>
 
-        <a href="#affiliate-lube" data-cat="care" class="link-card group bg-white border border-ink/12 hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
+        <a href="#affiliate-lube" data-cat="essentials" class="link-card group bg-white border border-ink/12 hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
           <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-muted">
-            <span>CARE // #02</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-paper text-ink">ESSENTIAL</span>
+            <span>LUBE // #02</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-paper text-ink" data-i18n="badge_essential">ESSENTIAL</span>
           </div>
           <div class="mt-3">
             <div class="font-pixel text-xl font-bold group-hover:text-accent transition-colors">ORIGINAL LUBE</div>
-            <div class="text-[10px] text-muted mt-0.5 uppercase">Water-based formula</div>
+            <div class="text-[10px] text-muted mt-0.5 uppercase" data-i18n="card2_sub">Water-based &amp; sleeve-safe</div>
           </div>
           <div class="mt-4 pt-3 border-t border-dashed border-ink/20 flex items-center justify-between text-[10px] font-bold uppercase">
-            <span>[YOUR LINK]</span>
+            <span data-i18n="card_cta">VIEW PICK</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </a>
 
-        <a href="#affiliate-sleeves" data-cat="care" class="link-card group bg-white border border-ink/12 hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
+        <a href="#affiliate-sleeves" data-cat="essentials" class="link-card group bg-white border border-ink/12 hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
           <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-muted">
-            <span>CARE // #03</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-paper text-ink">UPGRADE</span>
+            <span>SLEEVES // #03</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-paper text-ink" data-i18n="badge_upgrade">UPGRADE</span>
           </div>
           <div class="mt-3">
             <div class="font-pixel text-xl font-bold group-hover:text-accent transition-colors">PRO SLEEVES</div>
-            <div class="text-[10px] text-muted mt-0.5 uppercase">Top textures tested</div>
+            <div class="text-[10px] text-muted mt-0.5 uppercase" data-i18n="card3_sub">Worth upgrading from stock</div>
           </div>
           <div class="mt-4 pt-3 border-t border-dashed border-ink/20 flex items-center justify-between text-[10px] font-bold uppercase">
-            <span>[YOUR LINK]</span>
+            <span data-i18n="card_cta">VIEW PICK</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </a>
@@ -432,14 +390,14 @@
         <a href="#affiliate-rig" data-cat="gear" class="link-card group bg-white border border-ink/12 hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
           <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-muted">
             <span>GEAR // #04</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-paper text-ink">HANDS-FREE</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-paper text-ink" data-i18n="badge_handsfree">HANDS-FREE</span>
           </div>
           <div class="mt-3">
             <div class="font-pixel text-xl font-bold group-hover:text-accent transition-colors">DESK MOUNT RIG</div>
-            <div class="text-[10px] text-muted mt-0.5 uppercase">Hands-free arm setup</div>
+            <div class="text-[10px] text-muted mt-0.5 uppercase" data-i18n="card4_sub">Hands-free desk arm</div>
           </div>
           <div class="mt-4 pt-3 border-t border-dashed border-ink/20 flex items-center justify-between text-[10px] font-bold uppercase">
-            <span>[YOUR LINK]</span>
+            <span data-i18n="card_cta">VIEW PICK</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </a>
@@ -451,10 +409,10 @@
           </div>
           <div class="mt-3">
             <div class="font-pixel text-xl font-bold group-hover:text-accent transition-colors">SCRIPT SITES</div>
-            <div class="text-[10px] text-muted mt-0.5 uppercase">Best synced libraries</div>
+            <div class="text-[10px] text-muted mt-0.5 uppercase" data-i18n="card5_sub">Where I get synced scripts</div>
           </div>
           <div class="mt-4 pt-3 border-t border-dashed border-ink/20 flex items-center justify-between text-[10px] font-bold uppercase">
-            <span>[YOUR LINK]</span>
+            <span data-i18n="card_visit">VISIT</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </a>
@@ -462,14 +420,14 @@
         <a href="#affiliate-socials" data-cat="sites" class="link-card group bg-ink text-white border border-ink hover:bg-accent hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
           <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-white/70">
             <span>SOCIAL // #06</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-white/15">FOLLOW</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/15" data-i18n="badge_follow">FOLLOW</span>
           </div>
           <div class="mt-3">
             <div class="font-pixel text-xl font-bold">ZANEREVIEWS</div>
             <div class="text-[10px] text-white/75 mt-0.5 uppercase">TikTok / IG / YT</div>
           </div>
           <div class="mt-4 pt-3 border-t border-dashed border-white/25 flex items-center justify-between text-[10px] font-bold uppercase">
-            <span>[YOUR LINK]</span>
+            <span data-i18n="card_follow">FOLLOW ME</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </a>
@@ -477,16 +435,15 @@
     </section>
 
     <!-- =========================================================
-         EMAIL-GATED VIP UNLOCK (LOCALSTORAGE DEMO)
+         EMAIL-GATED FREE GUIDE UNLOCK
          ========================================================= -->
     <section id="vip" class="mt-3 rounded-[22px] sm:rounded-[26px] bg-ink text-white p-6 sm:p-8">
-      <!-- Locked State -->
       <div id="gate-locked" class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="max-w-lg">
-          <div class="text-[9.5px] font-bold tracking-[0.16em] text-accentWarm uppercase">[02] VIP TOOLKIT ACCESS</div>
-          <h2 class="font-pixel text-3xl sm:text-4xl font-bold mt-1" data-i18n="vip_title">UNLOCK THE HANDY GUIDE</h2>
+          <div class="text-[9.5px] font-bold tracking-[0.16em] text-accentWarm uppercase" data-i18n="vip_tag">[02] FREE E-BOOK</div>
+          <h2 class="font-pixel text-3xl sm:text-4xl font-bold mt-1" data-i18n="vip_title">GET THE HANDY GUIDE</h2>
           <p class="text-[11px] text-white/70 uppercase tracking-wide mt-2" data-i18n="vip_sub">
-            Instant browser unlock: quickstart, funscripts, live simulator &amp; troubleshooting.
+            Drop your email to unlock my full setup guide, script tips &amp; troubleshooting.
           </p>
         </div>
 
@@ -503,45 +460,42 @@
             data-i18n="vip_btn"
             class="nav-pill h-11 px-6 rounded-full bg-accent hover:bg-accentWarm text-ink text-[11px] font-bold uppercase tracking-widest cursor-pointer shrink-0"
           >
-            UNLOCK →
+            UNLOCK GUIDE →
           </button>
         </form>
       </div>
 
-      <!-- Unlocked State -->
       <div id="gate-unlocked" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-accent text-ink text-[9px] font-bold uppercase tracking-widest mb-1">ACCESS GRANTED</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-accent text-ink text-[9px] font-bold uppercase tracking-widest mb-1" data-i18n="vip_granted">UNLOCKED</span>
           <div id="vip-email-display" class="text-[11px] font-bold tracking-wider uppercase text-white/90">UNLOCKED</div>
         </div>
-        <a href="#section-toolkit" class="nav-pill inline-flex items-center justify-center h-9 px-4 rounded-full border border-dashed border-white/40 hover:border-accentWarm text-[10px] font-bold uppercase tracking-widest">
-          OPEN TOOLKIT ↓
+        <a href="#section-toolkit" data-i18n="vip_open" class="nav-pill inline-flex items-center justify-center h-9 px-4 rounded-full border border-dashed border-white/40 hover:border-accentWarm text-[10px] font-bold uppercase tracking-widest">
+          OPEN GUIDE ↓
         </a>
       </div>
     </section>
 
     <!-- =========================================================
-         INTERACTIVE THE HANDY TOOLKIT (SHOWN WHEN UNLOCKED)
+         THE HANDY GUIDE (SHOWN WHEN UNLOCKED)
          ========================================================= -->
     <section id="section-toolkit" class="hidden mt-3 rounded-[22px] sm:rounded-[26px] bg-paper p-5 sm:p-8 space-y-6">
-      <!-- Toolkit Header & Tabs -->
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ink/15 pb-4">
         <div>
-          <div class="text-[9.5px] font-bold tracking-[0.16em] text-accent uppercase">[03] INTERACTIVE MANUAL</div>
-          <h2 class="font-pixel text-3xl font-bold">HANDY OS TOOLKIT</h2>
+          <div class="text-[9.5px] font-bold tracking-[0.16em] text-accent uppercase" data-i18n="guide_tag">[03] USER GUIDE</div>
+          <h2 class="font-pixel text-3xl font-bold" data-i18n="guide_title">THE HANDY GUIDE</h2>
         </div>
         <div class="flex flex-wrap gap-1.5">
-          <button onclick="switchTab('qs', this)" class="tk-tab active px-4 py-1.5 rounded-full bg-ink text-white text-[10px] font-bold uppercase tracking-wider cursor-pointer">START</button>
-          <button onclick="switchTab('sim', this)" class="tk-tab px-4 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer">SIMULATOR</button>
-          <button onclick="switchTab('gear', this)" class="tk-tab px-4 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer">GEAR</button>
-          <button onclick="switchTab('faq', this)" class="tk-tab px-4 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer">FIX</button>
+          <button onclick="switchTab('qs', this)" class="tk-tab active px-4 py-1.5 rounded-full bg-ink text-white text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="tab_start">START</button>
+          <button onclick="switchTab('gear', this)" class="tk-tab px-4 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="tab_gear">GEAR</button>
+          <button onclick="switchTab('faq', this)" class="tk-tab px-4 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="tab_fix">FIXES</button>
         </div>
       </div>
 
       <!-- TAB 1: Quickstart Checklist -->
       <div id="tab-qs" class="tk-panel space-y-4">
         <div class="flex items-center justify-between text-[10px] font-bold uppercase">
-          <span>SETUP PROGRESS</span>
+          <span data-i18n="qs_progress">SETUP PROGRESS</span>
           <span id="qs-progress-text">0 / 4</span>
         </div>
         <div class="h-2 rounded-full bg-white border border-ink/15 overflow-hidden">
@@ -552,114 +506,82 @@
           <label class="bg-white border border-ink/12 rounded-2xl p-4 flex items-start gap-3 cursor-pointer hover:border-ink">
             <input type="checkbox" class="qs-check mt-0.5 accent-[#ff7417]" onchange="updateQsProgress()" />
             <div>
-              <div class="text-[11px] font-bold uppercase">01. WI-FI &amp; FIRMWARE</div>
-              <div class="text-[10px] text-muted mt-0.5">Connect on 2.4GHz and update firmware.</div>
+              <div class="text-[11px] font-bold uppercase" data-i18n="qs1_t">01. WI-FI &amp; FIRMWARE</div>
+              <div class="text-[10px] text-muted mt-0.5" data-i18n="qs1_d">Connect on 2.4GHz and update firmware.</div>
             </div>
           </label>
           <label class="bg-white border border-ink/12 rounded-2xl p-4 flex items-start gap-3 cursor-pointer hover:border-ink">
             <input type="checkbox" class="qs-check mt-0.5 accent-[#ff7417]" onchange="updateQsProgress()" />
             <div>
-              <div class="text-[11px] font-bold uppercase">02. CONNECTION KEY</div>
-              <div class="text-[10px] text-muted mt-0.5">Copy key from handyfeeling.com. Keep private.</div>
+              <div class="text-[11px] font-bold uppercase" data-i18n="qs2_t">02. CONNECTION KEY</div>
+              <div class="text-[10px] text-muted mt-0.5" data-i18n="qs2_d">Copy your key from handyfeeling.com.</div>
             </div>
           </label>
           <label class="bg-white border border-ink/12 rounded-2xl p-4 flex items-start gap-3 cursor-pointer hover:border-ink">
             <input type="checkbox" class="qs-check mt-0.5 accent-[#ff7417]" onchange="updateQsProgress()" />
             <div>
-              <div class="text-[11px] font-bold uppercase">03. WATER-BASED LUBE</div>
-              <div class="text-[10px] text-muted mt-0.5">Warm sleeve &amp; apply generous lube inside.</div>
+              <div class="text-[11px] font-bold uppercase" data-i18n="qs3_t">03. WATER-BASED LUBE</div>
+              <div class="text-[10px] text-muted mt-0.5" data-i18n="qs3_d">Warm the sleeve and use plenty of lube inside.</div>
             </div>
           </label>
           <label class="bg-white border border-ink/12 rounded-2xl p-4 flex items-start gap-3 cursor-pointer hover:border-ink">
             <input type="checkbox" class="qs-check mt-0.5 accent-[#ff7417]" onchange="updateQsProgress()" />
             <div>
-              <div class="text-[11px] font-bold uppercase">04. LOAD .FUNSCRIPT</div>
-              <div class="text-[10px] text-muted mt-0.5">Use ScriptPlayer (PC) or DeoVR (VR headset).</div>
+              <div class="text-[11px] font-bold uppercase" data-i18n="qs4_t">04. LOAD .FUNSCRIPT</div>
+              <div class="text-[10px] text-muted mt-0.5" data-i18n="qs4_d">Use ScriptPlayer (PC) or DeoVR (VR headset).</div>
             </div>
           </label>
         </div>
       </div>
 
-      <!-- TAB 2: Interactive Stroke / Speed Simulator -->
-      <div id="tab-sim" class="tk-panel hidden">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white border border-ink/12 rounded-2xl p-5">
-          <div class="space-y-5">
-            <div>
-              <div class="flex justify-between text-[10px] font-bold uppercase mb-2">
-                <span>STROKE RANGE</span>
-                <span id="sim-range-val">80%</span>
-              </div>
-              <input id="sim-range" type="range" min="20" max="100" value="80" class="zr-slider" oninput="updateSimLabels()" />
-            </div>
-            <div>
-              <div class="flex justify-between text-[10px] font-bold uppercase mb-2">
-                <span>SPEED</span>
-                <span id="sim-speed-val">45%</span>
-              </div>
-              <input id="sim-speed" type="range" min="10" max="100" value="45" class="zr-slider" oninput="updateSimLabels()" />
-            </div>
-            <div id="sim-tip" class="p-3 rounded-xl bg-paper border border-dashed border-ink/25 text-[10px] uppercase font-bold">
-              MODE: WARM-UP // STEADY RHYTHM
-            </div>
-          </div>
-
-          <div class="flex flex-col items-center justify-center bg-paper rounded-2xl p-4 border border-ink/10">
-            <div class="relative w-16 h-44 bg-white rounded-full border-2 border-ink flex items-center justify-center overflow-hidden">
-              <div id="sim-piston" class="w-12 h-10 rounded-full bg-accent border-2 border-ink shadow-sm absolute"></div>
-            </div>
-            <div class="text-[9px] font-bold uppercase tracking-widest text-muted mt-2">LIVE PREVIEW</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 3: Gear / Sleeves / Lube / Handsfree -->
+      <!-- TAB 2: Gear / Sleeves / Lube / Mount -->
       <div id="tab-gear" class="tk-panel hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="bg-white border border-ink/12 rounded-2xl p-4">
           <div class="text-[9px] font-bold uppercase text-accent">LUBE</div>
-          <div class="font-pixel text-xl font-bold mt-1">WATER-BASED</div>
-          <p class="text-[10px] text-muted uppercase mt-2">Safe on sleeves &amp; easy rinse. Skip silicone unless approved.</p>
+          <div class="font-pixel text-xl font-bold mt-1" data-i18n="g1_t">WATER-BASED</div>
+          <p class="text-[10px] text-muted uppercase mt-2" data-i18n="g1_d">Safe on sleeves &amp; easy rinse. Skip silicone.</p>
         </div>
         <div class="bg-white border border-ink/12 rounded-2xl p-4">
           <div class="text-[9px] font-bold uppercase text-accent">SLEEVES</div>
-          <div class="font-pixel text-xl font-bold mt-1">ROTATE TEXTURES</div>
-          <p class="text-[10px] text-muted uppercase mt-2">Wash with mild soap. Air dry fully. Light cornstarch if tacky.</p>
+          <div class="font-pixel text-xl font-bold mt-1" data-i18n="g2_t">ROTATE TEXTURES</div>
+          <p class="text-[10px] text-muted uppercase mt-2" data-i18n="g2_d">Wash with mild soap and air dry completely.</p>
         </div>
         <div class="bg-white border border-ink/12 rounded-2xl p-4">
           <div class="text-[9px] font-bold uppercase text-accent">MOUNT</div>
-          <div class="font-pixel text-xl font-bold mt-1">HANDS-FREE</div>
-          <p class="text-[10px] text-muted uppercase mt-2">Desk clamp or boom arm removes fatigue and boosts immersion.</p>
+          <div class="font-pixel text-xl font-bold mt-1" data-i18n="g3_t">HANDS-FREE</div>
+          <p class="text-[10px] text-muted uppercase mt-2" data-i18n="g3_d">A desk clamp or arm makes long sessions effortless.</p>
         </div>
       </div>
 
-      <!-- TAB 4: Troubleshooting Accordion -->
+      <!-- TAB 3: Troubleshooting Accordion -->
       <div id="tab-faq" class="tk-panel hidden space-y-2">
         <div class="acc-item bg-white border border-ink/12 rounded-2xl overflow-hidden">
           <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3 flex items-center justify-between text-left text-[11px] font-bold uppercase cursor-pointer">
-            <span>WI-FI DROPS / WON'T CONNECT</span>
+            <span data-i18n="faq1_q">WI-FI DROPS / WON'T CONNECT</span>
             <span class="acc-plus text-base">+</span>
           </button>
           <div class="acc-body px-4 text-[10px] text-muted uppercase">
-            <div class="pb-3">Use a 2.4GHz Wi-Fi network (5GHz is usually unsupported). Unplug for 10 seconds to reboot.</div>
+            <div class="pb-3" data-i18n="faq1_a">Use a 2.4GHz Wi-Fi network (5GHz is usually unsupported). Unplug for 10 seconds to reboot.</div>
           </div>
         </div>
 
         <div class="acc-item bg-white border border-ink/12 rounded-2xl overflow-hidden">
           <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3 flex items-center justify-between text-left text-[11px] font-bold uppercase cursor-pointer">
-            <span>SCRIPT OUT OF SYNC</span>
+            <span data-i18n="faq2_q">SCRIPT OUT OF SYNC</span>
             <span class="acc-plus text-base">+</span>
           </button>
           <div class="acc-body px-4 text-[10px] text-muted uppercase">
-            <div class="pb-3">Adjust the Offset slider (±100 to ±250 ms) in ScriptPlayer or DeoVR until hits match video.</div>
+            <div class="pb-3" data-i18n="faq2_a">Adjust the Offset slider (±100 to ±250 ms) in ScriptPlayer or DeoVR until hits match video.</div>
           </div>
         </div>
 
         <div class="acc-item bg-white border border-ink/12 rounded-2xl overflow-hidden">
           <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3 flex items-center justify-between text-left text-[11px] font-bold uppercase cursor-pointer">
-            <span>MOTOR STRAINING OR STUTTERING</span>
+            <span data-i18n="faq3_q">MOTOR STRAINING OR STUTTERING</span>
             <span class="acc-plus text-base">+</span>
           </button>
           <div class="acc-body px-4 text-[10px] text-muted uppercase">
-            <div class="pb-3">Add more water-based lube and loosen the strap slightly so the sleeve moves smoothly.</div>
+            <div class="pb-3" data-i18n="faq3_a">Add more water-based lube and loosen the strap slightly so the sleeve moves smoothly.</div>
           </div>
         </div>
       </div>
@@ -670,9 +592,7 @@
          ========================================================= -->
     <footer class="mt-3 px-5 py-3.5 rounded-full bg-paper flex flex-col sm:flex-row items-center justify-between gap-2 text-[9.5px] font-bold uppercase tracking-widest text-muted">
       <span>© 2026 ZANEREVIEWS // ZR-1</span>
-      <button onclick="resetGate()" class="hover:text-ink underline underline-offset-4 cursor-pointer">
-        RESET GATE (DEMO)
-      </button>
+      <span data-i18n="footer_note">THE HANDY LINKS &amp; USER GUIDE</span>
     </footer>
 
   </div>
@@ -681,16 +601,224 @@
        JAVASCRIPT
        ========================================================= -->
   <script>
-    // 8-Language Dictionary
+    // Full-Page Translations (Languages where English can be a barrier)
     const I18N = {
-      en: { nav_info: 'INFO', nav_guide: 'GUIDE', nav_links: 'LINKS', nav_all: 'DISCOVER ALL PICKS', nav_vip: 'VIP', hero_status: 'UPDATED 2026', hero_left_title: 'HARDWARE LAB & LINKS', hero_left_sub: 'TESTED GEAR. ZERO FLUFF.', hero_cta: 'UNLOCK FREE GUIDE ↓', hero_right_sub: 'INTERACTIVE TOOLKIT', links_title: "ZANE'S PICKS", f_all: 'ALL', f_gear: 'GEAR', f_sites: 'SITES', f_care: 'CARE', vip_title: 'UNLOCK THE HANDY GUIDE', vip_sub: 'Instant browser unlock: quickstart, funscripts, live simulator & troubleshooting.', vip_btn: 'UNLOCK →' },
-      es: { nav_info: 'INFO', nav_guide: 'GUÍA', nav_links: 'ENLACES', nav_all: 'VER TODOS LOS PICKS', nav_vip: 'VIP', hero_status: 'ACTUALIZADO 2026', hero_left_title: 'LAB DE HARDWARE', hero_left_sub: 'PROBADO. SIN RELLENO.', hero_cta: 'DESBLOQUEAR GUÍA ↓', hero_right_sub: 'KIT INTERACTIVO', links_title: 'SELECCIÓN DE ZANE', f_all: 'TODO', f_gear: 'EQUIPO', f_sites: 'SITIOS', f_care: 'CUIDADO', vip_title: 'DESBLOQUEA LA GUÍA', vip_sub: 'Acceso inmediato: inicio rápido, funscripts y simulador en vivo.', vip_btn: 'ENTRAR →' },
-      fr: { nav_info: 'INFOS', nav_guide: 'GUIDE', nav_links: 'LIENS', nav_all: 'TOUTES LES SÉLECTIONS', nav_vip: 'VIP', hero_status: 'MIS À JOUR 2026', hero_left_title: 'LABO HARDWARE', hero_left_sub: 'TESTÉ. SANS BLABLA.', hero_cta: 'DÉBLOQUER LE GUIDE ↓', hero_right_sub: 'OUTIL INTERACTIF', links_title: 'CHOIX DE ZANE', f_all: 'TOUT', f_gear: 'MATÉRIEL', f_sites: 'SITES', f_care: 'SOIN', vip_title: 'DÉBLOQUEZ LE GUIDE', vip_sub: 'Accès instantané : démarrage, funscripts et simulateur.', vip_btn: 'OUVRIR →' },
-      de: { nav_info: 'INFO', nav_guide: 'GUIDE', nav_links: 'LINKS', nav_all: 'ALLE EMPFEHLUNGEN', nav_vip: 'VIP', hero_status: 'UPDATE 2026', hero_left_title: 'HARDWARE LABOR', hero_left_sub: 'GETESTET. KLAR. DIREKT.', hero_cta: 'GUIDE FREISCHALTEN ↓', hero_right_sub: 'INTERAKTIVES TOOLKIT', links_title: 'ZANES PICKS', f_all: 'ALLE', f_gear: 'GEAR', f_sites: 'SEITEN', f_care: 'PFLEGE', vip_title: 'HANDY GUIDE ÖFFNEN', vip_sub: 'Sofortiger Zugriff: Schnellstart, Funscripts & Simulator.', vip_btn: 'START →' },
-      pt: { nav_info: 'INFO', nav_guide: 'GUIA', nav_links: 'LINKS', nav_all: 'VER TODOS OS PICKS', nav_vip: 'VIP', hero_status: 'ATUALIZADO 2026', hero_left_title: 'LAB DE HARDWARE', hero_left_sub: 'TESTADO. DIRETO.', hero_cta: 'LIBERAR GUIA ↓', hero_right_sub: 'KIT INTERATIVO', links_title: 'PICKS DO ZANE', f_all: 'TUDO', f_gear: 'EQUIP.', f_sites: 'SITES', f_care: 'CUIDADO', vip_title: 'LIBERAR O GUIA', vip_sub: 'Acesso instantâneo: início rápido, funscripts e simulador.', vip_btn: 'ABRIR →' },
-      ja: { nav_info: '情報', nav_guide: 'ガイド', nav_links: 'リンク', nav_all: 'すべてのおすすめ', nav_vip: 'VIP', hero_status: '2026年版', hero_left_title: 'ハードウェアラボ', hero_left_sub: '厳選レビュー', hero_cta: 'ガイドを開く ↓', hero_right_sub: 'インタラクティブ', links_title: 'ZANEのおすすめ', f_all: 'すべて', f_gear: 'ギア', f_sites: 'サイト', f_care: 'ケア', vip_title: 'HANDYガイドを解除', vip_sub: 'ブラウザですぐに利用可能：設定、スクリプト、シミュレーター。', vip_btn: '解除 →' },
-      zh: { nav_info: '信息', nav_guide: '指南', nav_links: '链接', nav_all: '查看全部推荐', nav_vip: 'VIP', hero_status: '2026 更新', hero_left_title: '硬件实验室', hero_left_sub: '实测推荐 · 拒绝废话', hero_cta: '解锁免费指南 ↓', hero_right_sub: '交互工具箱', links_title: 'ZANE 严选', f_all: '全部', f_gear: '设备', f_sites: '网站', f_care: '护理', vip_title: '解锁 THE HANDY 指南', vip_sub: '立即在浏览器解锁：快速上手、脚本与模拟器。', vip_btn: '解锁 →' },
-      sv: { nav_info: 'INFO', nav_guide: 'GUIDE', nav_links: 'LÄNKAR', nav_all: 'SE ALLA VAL', nav_vip: 'VIP', hero_status: 'UPPDATERAD 2026', hero_left_title: 'HÅRDVARULABB & LÄNKAR', hero_left_sub: 'TESTAT. INGET SNACK.', hero_cta: 'LÅS UPP GUIDE ↓', hero_right_sub: 'INTERAKTIV VERKTYGSLÅDA', links_title: 'ZANES VAL', f_all: 'ALLA', f_gear: 'PRYLAR', f_sites: 'SAJTER', f_care: 'VÅRD', vip_title: 'LÅS UPP THE HANDY-GUIDEN', vip_sub: 'Låses upp direkt: snabbstart, funscripts, simulator & felsökning.', vip_btn: 'LÅS UPP →' }
+      en: {
+        nav_info: 'INFO', nav_guide: 'GUIDE', nav_links: 'LINKS', nav_all: 'SEE ALL MY PICKS', nav_vip: 'E-BOOK',
+        hero_top_desc: 'MY PERSONAL SETUP, TRUSTED LINKS AND FREE USER GUIDE FOR THE HANDY.',
+        hero_strip_end: 'FREE E-BOOK',
+        hero_left_title: 'WHAT I ACTUALLY USE', hero_left_sub: 'EVERYTHING I RECOMMEND IN MY VIDEOS, IN ONE PLACE.',
+        hero_cta: 'GET FREE GUIDE ↓',
+        hero_b1: '• QUICKSTART CHECKLIST', hero_b2: '• SLEEVE & LUBE PICKS', hero_b3: '• SCRIPT & VR LIBRARIES', hero_b4: '• FIXES FOR COMMON ISSUES',
+        links_tag: '[01] MY LINKS', links_title: "ZANE'S PICKS",
+        f_all: 'ALL', f_gear: 'GEAR', f_sites: 'SITES', f_essentials: 'ESSENTIALS',
+        badge_main: 'MAIN PICK', badge_essential: 'ESSENTIAL', badge_upgrade: 'UPGRADE', badge_handsfree: 'HANDS-FREE', badge_follow: 'FOLLOW',
+        card1_sub: 'My #1 everyday device', card2_sub: 'Water-based & sleeve-safe', card3_sub: 'Worth upgrading from stock', card4_sub: 'Hands-free desk arm', card5_sub: 'Where I get synced scripts',
+        card_cta: 'VIEW PICK', card_visit: 'VISIT', card_follow: 'FOLLOW ME',
+        vip_tag: '[02] FREE E-BOOK', vip_title: 'GET THE HANDY GUIDE', vip_sub: 'Drop your email to unlock my full setup guide, script tips & troubleshooting.', vip_btn: 'UNLOCK GUIDE →', vip_granted: 'UNLOCKED', vip_open: 'OPEN GUIDE ↓',
+        guide_tag: '[03] USER GUIDE', guide_title: 'THE HANDY GUIDE', tab_start: 'START', tab_gear: 'GEAR', tab_fix: 'FIXES',
+        qs_progress: 'SETUP PROGRESS',
+        qs1_t: '01. WI-FI & FIRMWARE', qs1_d: 'Connect on 2.4GHz and update firmware.',
+        qs2_t: '02. CONNECTION KEY', qs2_d: 'Copy your key from handyfeeling.com.',
+        qs3_t: '03. WATER-BASED LUBE', qs3_d: 'Warm the sleeve and use plenty of lube inside.',
+        qs4_t: '04. LOAD .FUNSCRIPT', qs4_d: 'Use ScriptPlayer (PC) or DeoVR (VR headset).',
+        g1_t: 'WATER-BASED', g1_d: 'Safe on sleeves & easy rinse. Skip silicone.',
+        g2_t: 'ROTATE TEXTURES', g2_d: 'Wash with mild soap and air dry completely.',
+        g3_t: 'HANDS-FREE', g3_d: 'A desk clamp or arm makes long sessions effortless.',
+        faq1_q: "WI-FI DROPS / WON'T CONNECT", faq1_a: 'Use a 2.4GHz Wi-Fi network (5GHz is usually unsupported). Unplug for 10 seconds to reboot.',
+        faq2_q: 'SCRIPT OUT OF SYNC', faq2_a: 'Adjust the Offset slider (±100 to ±250 ms) in ScriptPlayer or DeoVR until hits match video.',
+        faq3_q: 'MOTOR STRAINING OR STUTTERING', faq3_a: 'Add more water-based lube and loosen the strap slightly so the sleeve moves smoothly.',
+        footer_note: 'THE HANDY LINKS & USER GUIDE'
+      },
+      es: {
+        nav_info: 'INFO', nav_guide: 'GUÍA', nav_links: 'ENLACES', nav_all: 'VER MIS RECOMENDADOS', nav_vip: 'E-BOOK',
+        hero_top_desc: 'MI EQUIPO PERSONAL, ENLACES DE CONFIANZA Y GUÍA GRATIS PARA THE HANDY.',
+        hero_strip_end: 'E-BOOK GRATIS',
+        hero_left_title: 'LO QUE USO DE VERDAD', hero_left_sub: 'TODO LO QUE RECOMIENDO EN MIS VIDEOS, EN UN SOLO LUGAR.',
+        hero_cta: 'OBTENER GUÍA GRATIS ↓',
+        hero_b1: '• GUÍA DE INICIO RÁPIDO', hero_b2: '• FUNDAS Y LUBRICANTES', hero_b3: '• SCRIPTS Y SITIOS VR', hero_b4: '• SOLUCIÓN DE PROBLEMAS',
+        links_tag: '[01] MIS ENLACES', links_title: 'SELECCIÓN DE ZANE',
+        f_all: 'TODO', f_gear: 'EQUIPO', f_sites: 'SITIOS', f_essentials: 'BÁSICOS',
+        badge_main: 'PRINCIPAL', badge_essential: 'ESENCIAL', badge_upgrade: 'MEJORA', badge_handsfree: 'MANOS LIBRES', badge_follow: 'SEGUIR',
+        card1_sub: 'Mi dispositivo principal', card2_sub: 'Base agua y seguro para fundas', card3_sub: 'Vale la pena mejorar la funda', card4_sub: 'Brazo de escritorio manos libres', card5_sub: 'Donde consigo scripts sincronizados',
+        card_cta: 'VER OPCIÓN', card_visit: 'VISITAR', card_follow: 'SEGUIRME',
+        vip_tag: '[02] E-BOOK GRATIS', vip_title: 'DESCARGA LA GUÍA', vip_sub: 'Deja tu correo para desbloquear mi guía completa de configuración y trucos.', vip_btn: 'ABRIR GUÍA →', vip_granted: 'DESBLOQUEADO', vip_open: 'VER GUÍA ↓',
+        guide_tag: '[03] MANUAL', guide_title: 'GUÍA DE THE HANDY', tab_start: 'INICIO', tab_gear: 'EQUIPO', tab_fix: 'AYUDA',
+        qs_progress: 'PROGRESO',
+        qs1_t: '01. WI-FI Y FIRMWARE', qs1_d: 'Conecta a Wi-Fi 2.4GHz y actualiza el firmware.',
+        qs2_t: '02. CLAVE DE CONEXIÓN', qs2_d: 'Copia tu clave desde handyfeeling.com.',
+        qs3_t: '03. LUBRICANTE BASE AGUA', qs3_d: 'Calienta la funda y aplica bastante lubricante dentro.',
+        qs4_t: '04. CARGAR .FUNSCRIPT', qs4_d: 'Usa ScriptPlayer (PC) o DeoVR (gafas VR).',
+        g1_t: 'BASE DE AGUA', g1_d: 'Seguro para fundas y fácil de limpiar. Sin silicona.',
+        g2_t: 'ROTAR TEXTURAS', g2_d: 'Lava con jabón suave y deja secar al aire.',
+        g3_t: 'MANOS LIBRES', g3_d: 'Un soporte de escritorio hace todo más cómodo.',
+        faq1_q: 'EL WI-FI SE CAE / NO CONECTA', faq1_a: 'Usa una red de 2.4GHz (5GHz no suele ser compatible). Desenchufa 10 segundos para reiniciar.',
+        faq2_q: 'SCRIPT DESINCRONIZADO', faq2_a: 'Ajusta el Offset (±100 a ±250 ms) en ScriptPlayer o DeoVR hasta que coincida.',
+        faq3_q: 'EL MOTOR SE ATASCA O TIEMBLA', faq3_a: 'Añade más lubricante base agua y afloja un poco la correa.',
+        footer_note: 'ENLACES Y GUÍA DE THE HANDY'
+      },
+      pt: {
+        nav_info: 'INFO', nav_guide: 'GUIA', nav_links: 'LINKS', nav_all: 'VER MINHAS ESCOLHAS', nav_vip: 'E-BOOK',
+        hero_top_desc: 'MEU SETUP PESSOAL, LINKS CONFIÁVEIS E GUIA GRATUITO PARA THE HANDY.',
+        hero_strip_end: 'E-BOOK GRÁTIS',
+        hero_left_title: 'O QUE EU REALMENTE USO', hero_left_sub: 'TUDO O QUE RECOMENDO NOS VÍDEOS, EM UM SÓ LUGAR.',
+        hero_cta: 'BAIXAR GUIA GRÁTIS ↓',
+        hero_b1: '• CHECKLIST INICIAL', hero_b2: '• SLEEVES E LUBRIFICANTES', hero_b3: '• SITES DE SCRIPTS E VR', hero_b4: '• SOLUÇÃO DE PROBLEMAS',
+        links_tag: '[01] MEUS LINKS', links_title: 'ESCOLHAS DO ZANE',
+        f_all: 'TUDO', f_gear: 'EQUIP.', f_sites: 'SITES', f_essentials: 'ESSENCIAIS',
+        badge_main: 'PRINCIPAL', badge_essential: 'ESSENCIAL', badge_upgrade: 'UPGRADE', badge_handsfree: 'MÃOS LIVRES', badge_follow: 'SEGUIR',
+        card1_sub: 'Meu aparelho principal', card2_sub: 'À base de água e seguro', card3_sub: 'Vale o upgrade da sleeve', card4_sub: 'Braço articulado de mesa', card5_sub: 'Onde baixo scripts sincronizados',
+        card_cta: 'VER ITEM', card_visit: 'ACESSAR', card_follow: 'SEGUIR',
+        vip_tag: '[02] E-BOOK GRÁTIS', vip_title: 'LIBERE O GUIA', vip_sub: 'Digite seu e-mail para liberar meu guia completo de configuração e dicas.', vip_btn: 'LIBERAR GUIA →', vip_granted: 'LIBERADO', vip_open: 'ABRIR GUIA ↓',
+        guide_tag: '[03] MANUAL', guide_title: 'GUIA DO THE HANDY', tab_start: 'INÍCIO', tab_gear: 'EQUIP.', tab_fix: 'AJUDA',
+        qs_progress: 'PROGRESSO',
+        qs1_t: '01. WI-FI E FIRMWARE', qs1_d: 'Conecte no Wi-Fi 2.4GHz e atualize o firmware.',
+        qs2_t: '02. CHAVE DE CONEXÃO', qs2_d: 'Copie sua chave em handyfeeling.com.',
+        qs3_t: '03. LUBRIFICANTE À BASE DE ÁGUA', qs3_d: 'Aqueça a sleeve e aplique bastante lubrificante.',
+        qs4_t: '04. CARREGAR .FUNSCRIPT', qs4_d: 'Use ScriptPlayer (PC) ou DeoVR (óculos VR).',
+        g1_t: 'À BASE DE ÁGUA', g1_d: 'Seguro para sleeves e fácil de lavar. Sem silicone.',
+        g2_t: 'ALTERNAR TEXTURAS', g2_d: 'Lave com sabão neutro e deixe secar ao ar.',
+        g3_t: 'MÃOS LIVRES', g3_d: 'Um suporte de mesa torna tudo muito mais confortável.',
+        faq1_q: 'WI-FI CAI / NÃO CONECTA', faq1_a: 'Use rede 2.4GHz (5GHz geralmente não funciona). Tire da tomada por 10s para reiniciar.',
+        faq2_q: 'SCRIPT FORA DE SINCRONIA', faq2_a: 'Ajuste o Offset (±100 a ±250 ms) no ScriptPlayer ou DeoVR.',
+        faq3_q: 'MOTOR FORÇANDO OU TRAVANDO', faq3_a: 'Coloque mais lubrificante à base de água e afrouxe um pouco a cinta.',
+        footer_note: 'LINKS E GUIA DO THE HANDY'
+      },
+      fr: {
+        nav_info: 'INFOS', nav_guide: 'GUIDE', nav_links: 'LIENS', nav_all: 'VOIR TOUS MES CHOIX', nav_vip: 'E-BOOK',
+        hero_top_desc: 'MON SETUP PERSO, MES LIENS FIABLES ET MON GUIDE GRATUIT POUR THE HANDY.',
+        hero_strip_end: 'E-BOOK GRATUIT',
+        hero_left_title: 'CE QUE J’UTILISE VRAIMENT', hero_left_sub: 'TOUT CE QUE JE RECOMMANDE EN VIDÉO, AU MÊME ENDROIT.',
+        hero_cta: 'OBTENIR LE GUIDE ↓',
+        hero_b1: '• CHECKLIST DE DÉMARRAGE', hero_b2: '• MANCHONS & LUBRIFIANTS', hero_b3: '• SITES DE SCRIPTS & VR', hero_b4: '• DÉPANNAGE RAPIDE',
+        links_tag: '[01] MES LIENS', links_title: 'CHOIX DE ZANE',
+        f_all: 'TOUT', f_gear: 'MATÉRIEL', f_sites: 'SITES', f_essentials: 'ESSENTIELS',
+        badge_main: 'N°1', badge_essential: 'ESSENTIEL', badge_upgrade: 'UPGRADE', badge_handsfree: 'MAINS LIBRES', badge_follow: 'SUIVRE',
+        card1_sub: 'Mon appareil principal', card2_sub: 'À base d’eau, sûr pour manchons', card3_sub: 'Un vrai plus vs celui d’origine', card4_sub: 'Bras articulé de bureau', card5_sub: 'Où trouver des scripts synchro',
+        card_cta: 'VOIR', card_visit: 'VISITER', card_follow: 'ME SUIVRE',
+        vip_tag: '[02] E-BOOK GRATUIT', vip_title: 'OBTENIR LE GUIDE', vip_sub: 'Entrez votre e-mail pour débloquer mon guide complet et mes astuces.', vip_btn: 'DÉBLOQUER →', vip_granted: 'DÉBLOQUÉ', vip_open: 'OUVRIR LE GUIDE ↓',
+        guide_tag: '[03] MANUEL', guide_title: 'GUIDE THE HANDY', tab_start: 'DÉBUT', tab_gear: 'MATÉRIEL', tab_fix: 'AIDE',
+        qs_progress: 'PROGRESSION',
+        qs1_t: '01. WI-FI & FIRMWARE', qs1_d: 'Connectez-vous en 2.4GHz et mettez à jour.',
+        qs2_t: '02. CLÉ DE CONNEXION', qs2_d: 'Copiez votre clé sur handyfeeling.com.',
+        qs3_t: '03. LUBRIFIANT À BASE D’EAU', qs3_d: 'Chauffez le manchon et mettez assez de lubrifiant.',
+        qs4_t: '04. CHARGER UN .FUNSCRIPT', qs4_d: 'Utilisez ScriptPlayer (PC) ou DeoVR (casque VR).',
+        g1_t: 'BASE D’EAU', g1_d: 'Sûr pour les manchons et facile à rincer. Sans silicone.',
+        g2_t: 'VARIER LES TEXTURES', g2_d: 'Lavez au savon doux et laissez sécher à l’air.',
+        g3_t: 'MAINS LIBRES', g3_d: 'Un bras de bureau rend les sessions bien plus confortables.',
+        faq1_q: 'LE WI-FI COUPE / NE SE CONNECTE PAS', faq1_a: 'Utilisez le Wi-Fi 2.4GHz (le 5GHz n’est pas supporté). Débranchez 10s pour redémarrer.',
+        faq2_q: 'SCRIPT DÉCALÉ', faq2_a: 'Réglez le décalage (±100 à ±250 ms) dans ScriptPlayer ou DeoVR.',
+        faq3_q: 'MOTEUR QUI FORCE OU SACCADE', faq3_a: 'Ajoutez du lubrifiant à base d’eau et desserrez légèrement la sangle.',
+        footer_note: 'LIENS & GUIDE THE HANDY'
+      },
+      de: {
+        nav_info: 'INFO', nav_guide: 'GUIDE', nav_links: 'LINKS', nav_all: 'ALLE EMPFEHLUNGEN', nav_vip: 'E-BOOK',
+        hero_top_desc: 'MEIN EIGENES SETUP, VERTRAUENSWÜRDIGE LINKS UND KOSTENLOSER GUIDE FÜR THE HANDY.',
+        hero_strip_end: 'GRATIS E-BOOK',
+        hero_left_title: 'WAS ICH WIRKLICH NUTZE', hero_left_sub: 'ALLES AUS MEINEN VIDEOS AN EINEM ORT.',
+        hero_cta: 'GRATIS GUIDE HOLEN ↓',
+        hero_b1: '• SCHNELLSTART-CHECKLISTE', hero_b2: '• SLEEVES & GLEITGEL', hero_b3: '• SCRIPT- & VR-SEITEN', hero_b4: '• PROBLEMLÖSUNGEN',
+        links_tag: '[01] MEINE LINKS', links_title: 'ZANES EMPFEHLUNGEN',
+        f_all: 'ALLE', f_gear: 'GEAR', f_sites: 'SEITEN', f_essentials: 'BASICS',
+        badge_main: 'TOP-WAHL', badge_essential: 'ESSENZIELL', badge_upgrade: 'UPGRADE', badge_handsfree: 'FREIHÄNDIG', badge_follow: 'FOLGEN',
+        card1_sub: 'Mein Hauptgerät', card2_sub: 'Wasserbasiert & sleeve-sicher', card3_sub: 'Lohnt sich gegenüber Standard', card4_sub: 'Freihändige Tischhalterung', card5_sub: 'Wo ich synchrone Scripts finde',
+        card_cta: 'ANSEHEN', card_visit: 'BESUCHEN', card_follow: 'FOLGEN',
+        vip_tag: '[02] GRATIS E-BOOK', vip_title: 'GUIDE FREISCHALTEN', vip_sub: 'E-Mail eingeben und meinen kompletten Setup-Guide & Tipps erhalten.', vip_btn: 'FREISCHALTEN →', vip_granted: 'FREIGESCHALTET', vip_open: 'GUIDE ÖFFNEN ↓',
+        guide_tag: '[03] ANLEITUNG', guide_title: 'THE HANDY GUIDE', tab_start: 'START', tab_gear: 'GEAR', tab_fix: 'HILFE',
+        qs_progress: 'FORTSCHRITT',
+        qs1_t: '01. WLAN & FIRMWARE', qs1_d: 'Mit 2.4GHz verbinden und Firmware aktualisieren.',
+        qs2_t: '02. VERBINDUNGSSCHLÜSSEL', qs2_d: 'Key von handyfeeling.com kopieren.',
+        qs3_t: '03. WASSERBASIERTES GLEITGEL', qs3_d: 'Sleeve anwärmen und innen großzügig auftragen.',
+        qs4_t: '04. .FUNSCRIPT LADEN', qs4_d: 'ScriptPlayer (PC) oder DeoVR (VR-Brille) nutzen.',
+        g1_t: 'WASSERBASIERT', g1_d: 'Schonend für Sleeves & leicht abzuspülen. Kein Silikon.',
+        g2_t: 'TEXTUREN WECHSELN', g2_d: 'Mit milder Seife waschen und komplett trocknen lassen.',
+        g3_t: 'FREIHÄNDIG', g3_d: 'Eine Tischklemme macht lange Sessions deutlich angenehmer.',
+        faq1_q: 'WLAN BRICHT AB / VERBINDET NICHT', faq1_a: '2.4GHz-WLAN nutzen (5GHz wird meist nicht unterstützt). 10 Sek. ausstecken.',
+        faq2_q: 'SCRIPT NICHT SYNCHRON', faq2_a: 'Offset-Regler (±100 bis ±250 ms) in ScriptPlayer oder DeoVR anpassen.',
+        faq3_q: 'MOTOR STOCKT ODER STOTTERT', faq3_a: 'Mehr Gleitgel auf Wasserbasis nutzen und den Gurt leicht lockern.',
+        footer_note: 'THE HANDY LINKS & GUIDE'
+      },
+      ru: {
+        nav_info: 'ИНФО', nav_guide: 'ГАЙД', nav_links: 'ССЫЛКИ', nav_all: 'ВСЕ РЕКОМЕНДАЦИИ', nav_vip: 'КНИГА',
+        hero_top_desc: 'МОЙ ЛИЧНЫЙ СЕТАП, ПРОВЕРЕННЫЕ ССЫЛКИ И БЕСПЛАТНЫЙ ГАЙД ДЛЯ THE HANDY.',
+        hero_strip_end: 'БЕСПЛАТНЫЙ ГАЙД',
+        hero_left_title: 'ЧЕМ Я ПОЛЬЗУЮСЬ САМ', hero_left_sub: 'ВСЁ ИЗ МОИХ ВИДЕО В ОДНОМ МЕСТЕ.',
+        hero_cta: 'ПОЛУЧИТЬ ГАЙД ↓',
+        hero_b1: '• ЧЕК-ЛИСТ ЗАПУСКА', hero_b2: '• СЛИВЫ И ЛУБРИКАНТЫ', hero_b3: '• САЙТЫ СО СКРИПТАМИ И VR', hero_b4: '• РЕШЕНИЕ ПРОБЛЕМ',
+        links_tag: '[01] МОИ ССЫЛКИ', links_title: 'ВЫБОР ZANE',
+        f_all: 'ВСЕ', f_gear: 'ДЕВАЙСЫ', f_sites: 'САЙТЫ', f_essentials: 'БАЗА',
+        badge_main: 'ГЛАВНОЕ', badge_essential: 'ВАЖНО', badge_upgrade: 'АПГРЕЙД', badge_handsfree: 'БЕЗ РУК', badge_follow: 'ПОДПИСКА',
+        card1_sub: 'Моё основное устройство', card2_sub: 'На водной основе, безопасно', card3_sub: 'Лучше стандартного слива', card4_sub: 'Кронштейн на стол без рук', card5_sub: 'Где брать синхронные скрипты',
+        card_cta: 'ОТКРЫТЬ', card_visit: 'ПЕРЕЙТИ', card_follow: 'ПОДПИСАТЬСЯ',
+        vip_tag: '[02] БЕСПЛАТНАЯ КНИГА', vip_title: 'ПОЛУЧИТЬ ГАЙД', vip_sub: 'Введите email, чтобы открыть полный гайд по настройке и советы.', vip_btn: 'ОТКРЫТЬ ГАЙД →', vip_granted: 'ОТКРЫТО', vip_open: 'ЧИТАТЬ ГАЙД ↓',
+        guide_tag: '[03] ИНСТРУКЦИЯ', guide_title: 'ГАЙД ПО THE HANDY', tab_start: 'СТАРТ', tab_gear: 'СНАРЯЖЕНИЕ', tab_fix: 'ФИКСЫ',
+        qs_progress: 'ПРОГРЕСС',
+        qs1_t: '01. WI-FI И ПРОШИВКА', qs1_d: 'Подключите 2.4GHz Wi-Fi и обновите прошивку.',
+        qs2_t: '02. КЛЮЧ ПОДКЛЮЧЕНИЯ', qs2_d: 'Скопируйте ключ на handyfeeling.com.',
+        qs3_t: '03. ЛУБРИКАНТ НА ВОДНОЙ ОСНОВЕ', qs3_d: 'Согрейте слив и нанесите достаточно лубриканта.',
+        qs4_t: '04. ЗАГРУЗИТЬ .FUNSCRIPT', qs4_d: 'Используйте ScriptPlayer (ПК) или DeoVR (VR).',
+        g1_t: 'ВОДНАЯ ОСНОВА', g1_d: 'Безопасно для сливов и легко смывается. Без силикона.',
+        g2_t: 'МЕНЯЙТЕ ТЕКСТУРЫ', g2_d: 'Мойте мягким мылом и полностью сушите на воздухе.',
+        g3_t: 'СВОБОДНЫЕ РУКИ', g3_d: 'Настольное крепление делает процесс намного удобнее.',
+        faq1_q: 'WI-FI ОТВАЛИВАЕТСЯ / НЕ ПОДКЛЮЧАЕТСЯ', faq1_a: 'Нужна сеть 2.4GHz (5GHz обычно не поддерживается). Отключите от сети на 10 сек.',
+        faq2_q: 'РАССИНХРОН СКРИПТА', faq2_a: 'Настройте Offset (±100–250 мс) в ScriptPlayer или DeoVR.',
+        faq3_q: 'МОТОР ТЯЖЕЛО ИДЁТ ИЛИ ДЁРГАЕТСЯ', faq3_a: 'Добавьте лубрикант на водной основе и чуть ослабьте ремешок.',
+        footer_note: 'ССЫЛКИ И ГАЙД THE HANDY'
+      },
+      ja: {
+        nav_info: '情報', nav_guide: 'ガイド', nav_links: 'リンク', nav_all: 'おすすめ一覧', nav_vip: 'E-BOOK',
+        hero_top_desc: '私が実際に使っている機材、信頼できるリンク、無料ユーザーガイド。',
+        hero_strip_end: '無料E-BOOK',
+        hero_left_title: '実際に使っているもの', hero_left_sub: '動画で紹介しているアイテムをすべてここにまとめました。',
+        hero_cta: '無料ガイドを見る ↓',
+        hero_b1: '• クイックスタート', hero_b2: '• スリーブ＆ローション', hero_b3: '• スクリプト＆VRサイト', hero_b4: '• トラブル対処法',
+        links_tag: '[01] リンク集', links_title: 'ZANEのおすすめ',
+        f_all: 'すべて', f_gear: '機材', f_sites: 'サイト', f_essentials: '必須アイテム',
+        badge_main: 'メイン', badge_essential: '必須', badge_upgrade: 'アップグレード', badge_handsfree: 'ハンズフリー', badge_follow: 'フォロー',
+        card1_sub: '一番使っているデバイス', card2_sub: '水性・スリーブに安全', card3_sub: '純正からの交換におすすめ', card4_sub: 'ハンズフリー用デスクアーム', card5_sub: '同期スクリプトの入手先',
+        card_cta: '詳細を見る', card_visit: 'サイトへ', card_follow: 'フォローする',
+        vip_tag: '[02] 無料E-BOOK', vip_title: 'ガイドをアンロック', vip_sub: 'メールアドレスを入力して、セットアップガイドとコツをすべて見る。', vip_btn: 'ガイドを開く →', vip_granted: '解除済み', vip_open: 'ガイドを読む ↓',
+        guide_tag: '[03] マニュアル', guide_title: 'THE HANDY ガイド', tab_start: 'スタート', tab_gear: '機材', tab_fix: '対処法',
+        qs_progress: '準備状況',
+        qs1_t: '01. WI-FI とファームウェア', qs1_d: '2.4GHzに接続し、最新ファームウェアに更新。',
+        qs2_t: '02. 接続キー', qs2_d: 'handyfeeling.com からキーをコピー。',
+        qs3_t: '03. 水性ローション', qs3_d: 'スリーブを温め、内側にたっぷり塗布。',
+        qs4_t: '04. .FUNSCRIPT 読み込み', qs4_d: 'ScriptPlayer (PC) または DeoVR (VR) を使用。',
+        g1_t: '水性タイプ', g1_d: 'スリーブに優しく洗いやすい。シリコン製は避ける。',
+        g2_t: '複数の質感を使い分け', g2_d: '中性洗剤で洗い、しっかり自然乾燥させる。',
+        g3_t: 'ハンズフリー固定', g3_d: 'デスククランプを使うと疲れず快適。',
+        faq1_q: 'WI-FI が切れる・繋がらない', faq1_a: '2.4GHz帯を使用してください（5GHz非対応）。電源を10秒抜いて再起動。',
+        faq2_q: 'スクリプトがズレる', faq2_a: 'ScriptPlayer や DeoVR のオフセット（±100〜250ms）を調整。',
+        faq3_q: 'モーターが重い・カクつく', faq3_a: '水性ローションを追加し、ストラップを少し緩めてください。',
+        footer_note: 'THE HANDY リンク＆ガイド'
+      },
+      zh: {
+        nav_info: '信息', nav_guide: '指南', nav_links: '链接', nav_all: '查看全部推荐', nav_vip: '电子书',
+        hero_top_desc: '我日常使用的设备、常用链接以及免费的 THE HANDY 使用指南。',
+        hero_strip_end: '免费电子书',
+        hero_left_title: '我实际在用的装备', hero_left_sub: '视频里推荐的所有好物都整理在这里。',
+        hero_cta: '获取免费指南 ↓',
+        hero_b1: '• 快速上手清单', hero_b2: '• 内胆与润滑液推荐', hero_b3: '• 脚本与 VR 资源站', hero_b4: '• 常见问题排查',
+        links_tag: '[01] 常用链接', links_title: 'ZANE 严选',
+        f_all: '全部', f_gear: '设备', f_sites: '网站', f_essentials: '耗材',
+        badge_main: '主力推荐', badge_essential: '必备', badge_upgrade: '升级款', badge_handsfree: '解放双手', badge_follow: '关注',
+        card1_sub: '我最常用的主力设备', card2_sub: '水溶性，不伤内胆', card3_sub: '比原装内胆体验更好', card4_sub: '解放双手的桌面支架', card5_sub: '同步脚本资源网站',
+        card_cta: '查看详情', card_visit: '访问', card_follow: '关注我',
+        vip_tag: '[02] 免费电子书', vip_title: '解锁完整指南', vip_sub: '输入邮箱即可解锁我的完整配置指南、脚本技巧与排错方法。', vip_btn: '解锁指南 →', vip_granted: '已解锁', vip_open: '打开指南 ↓',
+        guide_tag: '[03] 使用手册', guide_title: 'THE HANDY 指南', tab_start: '上手', tab_gear: '装备', tab_fix: '排错',
+        qs_progress: '配置进度',
+        qs1_t: '01. WI-FI 与固件', qs1_d: '连接 2.4GHz Wi-Fi 并更新固件。',
+        qs2_t: '02. 连接密钥', qs2_d: '从 handyfeeling.com 复制连接密钥。',
+        qs3_t: '03. 水溶性润滑液', qs3_d: '温热内胆并在内部涂抹充足润滑液。',
+        qs4_t: '04. 加载 .FUNSCRIPT', qs4_d: '电脑端用 ScriptPlayer，VR 用 DeoVR。',
+        g1_t: '水溶性配方', g1_d: '不伤内胆且易清洗，避免使用硅油款。',
+        g2_t: '轮换不同纹理', g2_d: '用温和皂液清洗并彻底晾干。',
+        g3_t: '解放双手支架', g3_d: '桌面夹具能大幅提升长时间使用体验。',
+        faq1_q: 'WI-FI 断连 / 连不上', faq1_a: '请使用 2.4GHz Wi-Fi（通常不支持 5GHz），断电 10 秒重启。',
+        faq2_q: '脚本不同步', faq2_a: '在 ScriptPlayer 或 DeoVR 中微调延迟（±100 到 ±250 毫秒）。',
+        faq3_q: '电机吃力或卡顿', faq3_a: '补充水溶性润滑液，并将固定绑带稍微放松一点。',
+        footer_note: 'THE HANDY 链接与使用指南'
+      }
     };
 
     function setLanguage(lang) {
@@ -742,12 +870,7 @@
       document.getElementById('section-toolkit').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function resetGate() {
-      localStorage.removeItem(GATE_KEY);
-      renderGate();
-    }
-
-    // Toolkit Tabs
+    // Guide Tabs
     function switchTab(id, btn) {
       document.querySelectorAll('.tk-tab').forEach(b => {
         b.className = 'tk-tab px-4 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer';
@@ -764,40 +887,6 @@
       const done = Array.from(checks).filter(c => c.checked).length;
       document.getElementById('qs-progress-text').textContent = `${done} / ${checks.length}`;
       document.getElementById('qs-progress-bar').style.width = `${(done / checks.length) * 100}%`;
-    }
-
-    // Live Stroke / Speed Simulator
-    let simPhase = 0;
-    let lastTime = performance.now();
-
-    function updateSimLabels() {
-      const range = parseInt(document.getElementById('sim-range').value, 10);
-      const speed = parseInt(document.getElementById('sim-speed').value, 10);
-      document.getElementById('sim-range-val').textContent = range + '%';
-      document.getElementById('sim-speed-val').textContent = speed + '%';
-
-      const tip = document.getElementById('sim-tip');
-      if (speed < 35) tip.textContent = 'MODE: TEASE // SLOW BUILD-UP';
-      else if (speed < 70) tip.textContent = 'MODE: EDGING // STEADY RHYTHM';
-      else tip.textContent = 'MODE: PEAK // HIGH INTENSITY';
-    }
-
-    function loopSim(now) {
-      const dt = (now - lastTime) / 1000;
-      lastTime = now;
-
-      const rangeEl = document.getElementById('sim-range');
-      const speedEl = document.getElementById('sim-speed');
-      const piston = document.getElementById('sim-piston');
-
-      if (rangeEl && speedEl && piston) {
-        const range = parseInt(rangeEl.value, 10) / 100;
-        const speed = parseInt(speedEl.value, 10) / 100;
-        simPhase += dt * (1.2 + speed * 8.5);
-        const offset = Math.sin(simPhase) * 60 * range;
-        piston.style.transform = `translateY(${offset}px)`;
-      }
-      requestAnimationFrame(loopSim);
     }
 
     // Hero 3-Image Pixel-Blur Switcher (~2.2s)
@@ -817,8 +906,6 @@
       startHeroShowcase();
       renderGate();
       updateQsProgress();
-      updateSimLabels();
-      requestAnimationFrame(loopSim);
     };
   </script>
 </body>
