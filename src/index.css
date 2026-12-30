@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Space Mono', monospace;
+  background-color: #f0f0f0;
+  background-image:
+    radial-gradient(rgba(27, 27, 27, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #1b1b1b;
+  overflow-x: hidden;
+}
+
+.font-pixel {
+  font-family: 'Pixelify Sans', monospace;
+}
+
+.font-mono {
+  font-family: 'Space Mono', monospace;
+}
+
+/* Crisp Teenage Engineering / Nothing OS card surface */
+.os-module {
+  background: #ffffff;
+  border: 1px solid rgba(27, 27, 27, 0.14);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.os-module:hover {
+  border-color: rgba(27, 27, 27, 0.35);
+}
+
+.os-module-dark {
+  background: #1b1b1b;
+  color: #ffffff;
+  border: 1px solid #1b1b1b;
+}
+
+/* Subtle diagonal accent backdrop for hero/featured widget */
+.hero-beam {
+  background:
+    linear-gradient(
+      118deg,
+      #ebebea 0%,
+      #ebebea 36%,
+      rgba(255, 163, 26, 0.25) 42%,
+      #ffa31a 48%,
+      #ffae33 58%,
+      #f2f2f0 58.3%,
+      #eaeae8 100%
+    );
+}
+
+/* Industrial custom range slider */
+input[type='range'].os-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(27, 27, 27, 0.16);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type='range'].os-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1b1b1b;
+  border: 2.5px solid #ffa31a;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].os-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].os-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1b1b1b;
+  border: 2.5px solid #ffa31a;
+  cursor: pointer;
+}
+
+/* Dark variant slider */
+input[type='range'].os-slider-dark {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type='range'].os-slider-dark::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffa31a;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+/* Pixel-blur showcase images */
+.hero-product-img {
+  filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.24));
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(27, 27, 27, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(27, 27, 27, 0.4);
+}
