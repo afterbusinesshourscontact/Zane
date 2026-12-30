@@ -121,6 +121,56 @@
       transform: scale(0.96);
     }
 
+    /* Center Hero Product Showcase (2.2s pixel-blur transition) */
+    .hero-showcase {
+      position: relative;
+      width: 240px;
+      height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .hero-showcase {
+        width: 310px;
+        height: 340px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .hero-showcase {
+        width: 360px;
+        height: 390px;
+      }
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      filter: blur(20px) contrast(1.15);
+      transform: scale(0.9) translateY(10px);
+      transition:
+        opacity 0.55s steps(10, end),
+        filter 0.55s steps(10, end),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      filter: blur(0px) contrast(1);
+      transform: scale(1) translateY(0);
+      z-index: 2;
+    }
+    .hero-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      image-rendering: auto;
+      filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.28));
+    }
+
     /* Accordion smooth panel */
     .acc-body {
       max-height: 0;
@@ -236,17 +286,17 @@
       <!-- Top Row: Giant Pixel Letters + Top-Right Spec Paragraph -->
       <div class="relative flex flex-col lg:flex-row items-start justify-between gap-6">
         <!-- Oversized Pixel Letters ZR - 1 -->
-        <div class="flex items-start gap-4 sm:gap-16 lg:gap-24 select-none pt-1">
-          <div class="hero-letter text-[110px] sm:text-[165px] lg:text-[210px] text-ink">
+        <div class="flex items-start justify-between w-full lg:w-auto lg:gap-48 xl:gap-60 select-none pt-1">
+          <div class="hero-letter text-[110px] sm:text-[165px] lg:text-[210px] text-ink z-10">
             ZR
           </div>
-          <div class="hero-letter-orange text-[110px] sm:text-[165px] lg:text-[210px]">
+          <div class="hero-letter-orange text-[110px] sm:text-[165px] lg:text-[210px] z-10">
             1
           </div>
         </div>
 
         <!-- Top-Right Micro Spec Block + Dashed Play/Scroll Circle -->
-        <div class="flex flex-col items-start lg:items-end justify-between gap-8 lg:max-w-[260px] z-10 pt-1">
+        <div class="flex flex-col items-start lg:items-end justify-between gap-8 lg:max-w-[260px] z-30 pt-1">
           <div class="text-[9.5px] leading-[1.55] uppercase tracking-[0.06em] text-ink/85 lg:text-right">
             <div class="font-bold" data-i18n="hero_status">UPDATED 2026</div>
             <div class="mt-1">ZR-1 // ZANEREVIEWS</div>
@@ -266,8 +316,20 @@
         </div>
       </div>
 
-      <!-- Center Open Stage (Ready for upcoming product) -->
-      <div class="my-6 sm:my-8 min-h-[40px]"></div>
+      <!-- Center Floating Product Showcase (Overlaps ZR & 1 on desktop, TP-7 style) -->
+      <div class="lg:absolute lg:inset-0 flex items-center justify-center pointer-events-none z-20 my-2 lg:my-0">
+        <div id="hero-showcase" class="hero-showcase">
+          <div class="hero-slide active">
+            <img src="/handy.png" alt="The Handy Device" />
+          </div>
+          <div class="hero-slide">
+            <img src="/guide.png" alt="The Handy Ultimate User Guide" />
+          </div>
+          <div class="hero-slide">
+            <img src="/lube.png" alt="Original Water-Based Lubricant" />
+          </div>
+        </div>
+      </div>
 
       <!-- Horizontal Spec Strip (TP-7 style spaced metadata) -->
       <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 py-3 text-[9.5px] uppercase tracking-[0.08em] text-ink/80 font-bold">
@@ -738,8 +800,21 @@
       requestAnimationFrame(loopSim);
     }
 
+    // Hero 3-Image Pixel-Blur Switcher (~2.2s)
+    function startHeroShowcase() {
+      const slides = document.querySelectorAll('#hero-showcase .hero-slide');
+      if (slides.length < 2) return;
+      let idx = 0;
+      setInterval(() => {
+        slides[idx].classList.remove('active');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('active');
+      }, 2200);
+    }
+
     // Boot
     window.onload = function () {
+      startHeroShowcase();
       renderGate();
       updateQsProgress();
       updateSimLabels();
