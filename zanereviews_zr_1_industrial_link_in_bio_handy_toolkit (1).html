@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZaneReviews — ZR-1 Link-in-Bio &amp; The Handy Toolkit</title>
+
+  <!-- Fonts: Pixelify Sans (chunky TP-7 style pixel display) + Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#141414',
+            paper: '#f4f4f2',
+            surface: '#ffffff',
+            accent: '#ff7a18',
+            accentWarm: '#ffa31a',
+            muted: '#737373'
+          },
+          fontFamily: {
+            pixel: ['"Pixelify Sans"', 'monospace'],
+            mono: ['"Space Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #ffffff;
+      color: #141414;
+      font-family: 'Space Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* Crisp diagonal warm-orange TP-7 hero backdrop */
+    .hero-frame {
+      background:
+        linear-gradient(128deg, #ebebea 0%, #ebebea 26%, #ff8c24 26.2%, #ffa31a 46%, #f0f0ee 46.2%, #f0f0ee 100%);
+    }
+    @media (max-width: 640px) {
+      .hero-frame {
+        background:
+          linear-gradient(138deg, #ebebea 0%, #ebebea 20%, #ff8c24 20.2%, #ffa31a 52%, #f0f0ee 52.2%, #f0f0ee 100%);
+      }
+    }
+
+    /* Subtle noise-free grid lines for industrial drafting feel */
+    .draft-grid {
+      background-image:
+        linear-gradient(to right, rgba(20, 20, 20, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 20, 20, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Pixel block display styling */
+    .hero-letter {
+      font-family: 'Pixelify Sans', monospace;
+      font-weight: 700;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      user-select: none;
+    }
+
+    /* Smooth 3-item hero product showcase carousel */
+    .showcase-stage {
+      position: relative;
+      width: 260px;
+      height: 270px;
+    }
+    @media (min-width: 640px) {
+      .showcase-stage {
+        width: 310px;
+        height: 310px;
+      }
+    }
+    .showcase-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(14px) scale(0.92);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .showcase-slide.active {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      z-index: 2;
+    }
+    .showcase-graphic {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 24px 30px rgba(20, 20, 20, 0.24));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .showcase-wrap:hover .showcase-slide.active .showcase-graphic {
+      transform: translateY(-6px) scale(1.03);
+    }
+    .showcase-slide img {
+      max-width: 94%;
+      max-height: 94%;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+    .showcase-fallback {
+      width: 82%;
+      height: 82%;
+      border-radius: 20px;
+      border: 1.5px dashed rgba(20, 20, 20, 0.35);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      gap: 6px;
+    }
+    .showcase-dot {
+      height: 4px;
+      width: 14px;
+      border-radius: 999px;
+      background: rgba(20, 20, 20, 0.22);
+      transition: width 0.3s ease, background-color 0.3s ease;
+      cursor: pointer;
+    }
+    .showcase-dot.active {
+      width: 30px;
+      background: #141414;
+    }
+
+    /* Pill navigation hover */
+    .nav-pill {
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* Accordion smooth panel */
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .acc-item.open .acc-body {
+      max-height: 240px;
+    }
+    .acc-item.open .acc-plus {
+      transform: rotate(45deg);
+    }
+    .acc-plus {
+      transition: transform 0.2s ease;
+    }
+
+    /* Custom industrial range slider */
+    input[type='range'].zr-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #d4d4d2;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type='range'].zr-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #141414;
+      border: 2px solid #ffa31a;
+      cursor: pointer;
+    }
+    input[type='range'].zr-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #141414;
+      border: 2px solid #ffa31a;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-white text-ink antialiased p-2 sm:p-4 max-w-[1280px] mx-auto">
+
+  <!-- =========================================================
+       TOP PILL NAVIGATION BAR (TP-7 Inspired)
+       ========================================================= -->
+  <header class="sticky top-2 z-50 mb-3 bg-white/90 backdrop-blur-md p-1.5 rounded-full border border-ink/10 shadow-sm">
+    <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap">
+      <!-- Brand Logo Pill -->
+      <a href="#top" class="nav-pill shrink-0 w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center font-pixel font-bold text-base hover:bg-accent" title="ZaneReviews">
+        ZR
+      </a>
+
+      <!-- Primary Pills -->
+      <a href="#info" data-i18n="nav_info" class="nav-pill px-3.5 sm:px-5 h-10 rounded-full bg-[#e6e6e4] hover:bg-ink hover:text-white text-[10px] sm:text-[11px] font-bold tracking-widest uppercase flex items-center">
+        INFO
+      </a>
+      <a href="#vip" data-i18n="nav_guide" class="nav-pill px-3.5 sm:px-5 h-10 rounded-full bg-ink text-white hover:bg-accent text-[10px] sm:text-[11px] font-bold tracking-widest uppercase flex items-center">
+        GUIDE
+      </a>
+      <a href="#links" data-i18n="nav_links" class="nav-pill px-3.5 sm:px-5 h-10 rounded-full bg-accentWarm hover:bg-accent text-ink text-[10px] sm:text-[11px] font-bold tracking-widest uppercase flex items-center">
+        LINKS
+      </a>
+
+      <!-- Dashed Center Action Pill -->
+      <a href="#links" data-i18n="nav_all" class="nav-pill hidden md:flex flex-1 h-10 rounded-full border border-dashed border-ink/50 hover:border-ink hover:bg-paper text-[10px] font-bold tracking-[0.14em] uppercase items-center justify-center">
+        DISCOVER ALL PICKS
+      </a>
+
+      <!-- VIP Unlock Pill -->
+      <a href="#vip" data-i18n="nav_vip" class="nav-pill px-4 sm:px-5 h-10 rounded-full bg-ink hover:bg-accent text-white text-[10px] sm:text-[11px] font-bold tracking-widest uppercase flex items-center ml-auto sm:ml-0">
+        VIP
+      </a>
+
+      <!-- 8-Language Selector Pill -->
+      <div class="relative shrink-0">
+        <select
+          id="lang-select"
+          onchange="setLanguage(this.value)"
+          aria-label="Language"
+          class="h-10 pl-3 pr-2 rounded-full bg-[#e6e6e4] border border-transparent hover:border-ink/20 text-[10px] font-bold uppercase tracking-wider cursor-pointer outline-none"
+        >
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="pt">PT</option>
+          <option value="ja">JA</option>
+          <option value="zh">ZH</option>
+          <option value="sv">SV</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION — DIAGONAL ORANGE FRAME + PIXEL TYPOGRAPHY
+       + ANIMATED 3-ITEM PRODUCT CAROUSEL
+       ========================================================= -->
+  <section id="top" class="hero-frame draft-grid relative rounded-[28px] sm:rounded-[36px] border border-ink/15 overflow-hidden px-5 sm:px-10 py-8 sm:py-12 min-h-[470px] sm:min-h-[540px] flex flex-col justify-between">
+    <!-- Top Micro Metadata -->
+    <div class="flex items-center justify-between text-[9.5px] sm:text-[10px] font-bold tracking-[0.14em] uppercase text-ink/75 z-10">
+      <span>ZR-1 // ZANEREVIEWS</span>
+      <span data-i18n="hero_status">UPDATED 2026</span>
+    </div>
+
+    <!-- Centerpiece: Pixel Letters + Animated 3-Item Showcase -->
+    <div class="relative flex flex-col lg:flex-row items-center justify-between gap-6 my-4">
+      <!-- Oversized Pixel Letters Left -->
+      <div class="hero-letter text-[88px] sm:text-[138px] lg:text-[175px] text-ink z-10 hidden sm:block">
+        ZR
+      </div>
+
+      <!-- Animated 3-Item Carousel Stage -->
+      <div id="product-showcase" class="showcase-wrap relative z-20 flex flex-col items-center">
+        <div id="showcase-stage" class="showcase-stage"></div>
+
+        <!-- Minimal Controls & Counter -->
+        <div class="mt-2 flex items-center gap-3 bg-white/80 backdrop-blur-sm border border-ink/15 rounded-full px-4 py-1.5 shadow-sm">
+          <button onclick="prevSlide()" aria-label="Previous" class="text-[11px] font-bold text-ink hover:text-accent cursor-pointer px-1">←</button>
+          <div class="flex items-center gap-1.5" id="showcase-dots"></div>
+          <span id="showcase-counter" class="text-[9.5px] font-bold tracking-wider text-ink tabular-nums">01 / 03</span>
+          <button onclick="nextSlide()" aria-label="Next" class="text-[11px] font-bold text-ink hover:text-accent cursor-pointer px-1">→</button>
+        </div>
+
+        <div id="showcase-label" class="mt-1.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-ink/85 bg-white/70 px-3 py-0.5 rounded-full">
+          01 / GUIDE — THE HANDY E-BOOK
+        </div>
+      </div>
+
+      <!-- Oversized Pixel Digit Right -->
+      <div class="hero-letter text-[88px] sm:text-[138px] lg:text-[175px] text-ink z-10 hidden sm:block">
+        1
+      </div>
+    </div>
+
+    <!-- Bottom Hero Spec Row -->
+    <div id="info" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-4 border-t border-ink/15 text-[10px] uppercase tracking-[0.08em] z-10">
+      <div>
+        <div class="font-bold text-ink" data-i18n="hero_left_title">HARDWARE LAB &amp; LINKS</div>
+        <div class="text-ink/70 mt-0.5" data-i18n="hero_left_sub">TESTED GEAR. ZERO FLUFF.</div>
+      </div>
+      <div class="flex sm:justify-center">
+        <a href="#vip" data-i18n="hero_cta" class="nav-pill inline-flex items-center gap-2 bg-ink text-white hover:bg-accent rounded-full px-5 py-2.5 text-[10px] font-bold tracking-[0.14em]">
+          UNLOCK FREE GUIDE ↓
+        </a>
+      </div>
+      <div class="sm:text-right">
+        <div class="font-bold text-ink">• FUNSCRIPTS • RIGS • LUBE</div>
+        <div class="text-ink/70 mt-0.5" data-i18n="hero_right_sub">INTERACTIVE TOOLKIT</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LINK-IN-BIO / AFFILIATE HUB
+       ========================================================= -->
+  <section id="links" class="mt-5 rounded-[28px] border border-ink/15 bg-paper p-5 sm:p-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="text-[9.5px] font-bold tracking-[0.16em] text-accent uppercase">[01] CURATED HUB</div>
+        <h2 class="font-pixel text-3xl sm:text-4xl font-bold tracking-tight mt-0.5" data-i18n="links_title">ZANE'S PICKS</h2>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-1.5" id="link-filters">
+        <button onclick="filterLinks('all', this)" class="filter-btn active px-3.5 py-1.5 rounded-full bg-ink text-white text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="f_all">ALL</button>
+        <button onclick="filterLinks('gear', this)" class="filter-btn px-3.5 py-1.5 rounded-full bg-white border border-ink/15 text-ink hover:border-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="f_gear">GEAR</button>
+        <button onclick="filterLinks('sites', this)" class="filter-btn px-3.5 py-1.5 rounded-full bg-white border border-ink/15 text-ink hover:border-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="f_sites">SITES</button>
+        <button onclick="filterLinks('care', this)" class="filter-btn px-3.5 py-1.5 rounded-full bg-white border border-ink/15 text-ink hover:border-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer" data-i18n="f_care">CARE</button>
+      </div>
+    </div>
+
+    <!-- Compact Grid of Affiliate Placeholders -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="links-grid">
+      <a href="#affiliate-the-handy" data-cat="gear" class="link-card group bg-white border border-ink/15 hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
+        <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-muted">
+          <span>GEAR // #01</span>
+          <span class="px-2 py-0.5 rounded-full bg-accentWarm/25 text-ink">MAIN PICK</span>
+        </div>
+        <div class="mt-3">
+          <div class="font-pixel text-xl font-bold group-hover:text-accent transition-colors">THE HANDY</div>
+          <div class="text-[10px] text-muted mt-0.5 uppercase">Best automated stroker</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-dashed border-ink/15 flex items-center justify-between text-[10px] font-bold uppercase">
+          <span>[YOUR LINK]</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </a>
+
+      <a href="#affiliate-lube" data-cat="care" class="link-card group bg-white border border-ink/15 hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
+        <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-muted">
+          <span>CARE // #02</span>
+          <span class="px-2 py-0.5 rounded-full bg-paper text-ink">ESSENTIAL</span>
+        </div>
+        <div class="mt-3">
+          <div class="font-pixel text-xl font-bold group-hover:text-accent transition-colors">ORIGINAL LUBE</div>
+          <div class="text-[10px] text-muted mt-0.5 uppercase">Water-based formula</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-dashed border-ink/15 flex items-center justify-between text-[10px] font-bold uppercase">
+          <span>[YOUR LINK]</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </a>
+
+      <a href="#affiliate-sleeves" data-cat="care" class="link-card group bg-white border border-ink/15 hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
+        <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-muted">
+          <span>CARE // #03</span>
+          <span class="px-2 py-0.5 rounded-full bg-paper text-ink">UPGRADE</span>
+        </div>
+        <div class="mt-3">
+          <div class="font-pixel text-xl font-bold group-hover:text-accent transition-colors">PRO SLEEVES</div>
+          <div class="text-[10px] text-muted mt-0.5 uppercase">Top textures tested</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-dashed border-ink/15 flex items-center justify-between text-[10px] font-bold uppercase">
+          <span>[YOUR LINK]</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </a>
+
+      <a href="#affiliate-rig" data-cat="gear" class="link-card group bg-white border border-ink/15 hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
+        <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-muted">
+          <span>GEAR // #04</span>
+          <span class="px-2 py-0.5 rounded-full bg-paper text-ink">HANDS-FREE</span>
+        </div>
+        <div class="mt-3">
+          <div class="font-pixel text-xl font-bold group-hover:text-accent transition-colors">DESK MOUNT RIG</div>
+          <div class="text-[10px] text-muted mt-0.5 uppercase">Hands-free arm setup</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-dashed border-ink/15 flex items-center justify-between text-[10px] font-bold uppercase">
+          <span>[YOUR LINK]</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </a>
+
+      <a href="#affiliate-vr-sites" data-cat="sites" class="link-card group bg-white border border-ink/15 hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
+        <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-muted">
+          <span>SITES // #05</span>
+          <span class="px-2 py-0.5 rounded-full bg-accentWarm/25 text-ink">VR + SYNC</span>
+        </div>
+        <div class="mt-3">
+          <div class="font-pixel text-xl font-bold group-hover:text-accent transition-colors">SCRIPT SITES</div>
+          <div class="text-[10px] text-muted mt-0.5 uppercase">Best synced libraries</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-dashed border-ink/15 flex items-center justify-between text-[10px] font-bold uppercase">
+          <span>[YOUR LINK]</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </a>
+
+      <a href="#affiliate-socials" data-cat="sites" class="link-card group bg-ink text-white border border-ink hover:bg-accent hover:border-accent rounded-2xl p-4 flex flex-col justify-between transition-all">
+        <div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-white/70">
+          <span>SOCIAL // #06</span>
+          <span class="px-2 py-0.5 rounded-full bg-white/15">FOLLOW</span>
+        </div>
+        <div class="mt-3">
+          <div class="font-pixel text-xl font-bold">ZANEREVIEWS</div>
+          <div class="text-[10px] text-white/75 mt-0.5 uppercase">TikTok / IG / YT</div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-dashed border-white/25 flex items-center justify-between text-[10px] font-bold uppercase">
+          <span>[YOUR LINK]</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       EMAIL-GATED VIP UNLOCK (LOCALSTORAGE DEMO)
+       ========================================================= -->
+  <section id="vip" class="mt-5 rounded-[28px] border border-ink bg-ink text-white p-6 sm:p-8">
+    <!-- Locked State -->
+    <div id="gate-locked" class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="max-w-lg">
+        <div class="text-[9.5px] font-bold tracking-[0.16em] text-accentWarm uppercase">[02] VIP TOOLKIT ACCESS</div>
+        <h2 class="font-pixel text-3xl sm:text-4xl font-bold mt-1" data-i18n="vip_title">UNLOCK THE HANDY GUIDE</h2>
+        <p class="text-[11px] text-white/70 uppercase tracking-wide mt-2" data-i18n="vip_sub">
+          Instant browser unlock: quickstart, funscripts, live simulator &amp; troubleshooting.
+        </p>
+      </div>
+
+      <form onsubmit="unlockToolkit(event)" class="w-full md:w-auto flex flex-col sm:flex-row gap-2">
+        <input
+          id="vip-email-input"
+          type="email"
+          required
+          placeholder="you@email.com"
+          class="h-11 px-4 rounded-full bg-white/10 border border-white/25 focus:border-accentWarm text-white placeholder:text-white/45 text-[11px] outline-none sm:w-64"
+        />
+        <button
+          type="submit"
+          data-i18n="vip_btn"
+          class="nav-pill h-11 px-6 rounded-full bg-accentWarm hover:bg-accent text-ink text-[11px] font-bold uppercase tracking-widest cursor-pointer shrink-0"
+        >
+          UNLOCK →
+        </button>
+      </form>
+    </div>
+
+    <!-- Unlocked State -->
+    <div id="gate-unlocked" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-accentWarm text-ink text-[9px] font-bold uppercase tracking-widest mb-1">ACCESS GRANTED</span>
+        <div id="vip-email-display" class="text-[11px] font-bold tracking-wider uppercase text-white/90">UNLOCKED</div>
+      </div>
+      <a href="#section-toolkit" class="nav-pill inline-flex items-center justify-center h-9 px-4 rounded-full border border-white/30 hover:border-accentWarm text-[10px] font-bold uppercase tracking-widest">
+        OPEN TOOLKIT ↓
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE THE HANDY TOOLKIT (SHOWN WHEN UNLOCKED)
+       ========================================================= -->
+  <section id="section-toolkit" class="hidden mt-5 rounded-[28px] border border-ink/15 bg-paper p-5 sm:p-8 space-y-6">
+    <!-- Toolkit Header & Tabs -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ink/15 pb-4">
+      <div>
+        <div class="text-[9.5px] font-bold tracking-[0.16em] text-accent uppercase">[03] INTERACTIVE MANUAL</div>
+        <h2 class="font-pixel text-3xl font-bold">HANDY OS TOOLKIT</h2>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="switchTab('qs', this)" class="tk-tab active px-3.5 py-1.5 rounded-full bg-ink text-white text-[10px] font-bold uppercase tracking-wider cursor-pointer">START</button>
+        <button onclick="switchTab('sim', this)" class="tk-tab px-3.5 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer">SIMULATOR</button>
+        <button onclick="switchTab('gear', this)" class="tk-tab px-3.5 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer">GEAR</button>
+        <button onclick="switchTab('faq', this)" class="tk-tab px-3.5 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer">FIX</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: Quickstart Checklist -->
+    <div id="tab-qs" class="tk-panel space-y-4">
+      <div class="flex items-center justify-between text-[10px] font-bold uppercase">
+        <span>SETUP PROGRESS</span>
+        <span id="qs-progress-text">0 / 4</span>
+      </div>
+      <div class="h-2 rounded-full bg-white border border-ink/15 overflow-hidden">
+        <div id="qs-progress-bar" class="h-full bg-accentWarm w-0 transition-all duration-300"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="bg-white border border-ink/15 rounded-2xl p-4 flex items-start gap-3 cursor-pointer hover:border-ink">
+          <input type="checkbox" class="qs-check mt-0.5 accent-[#ff7a18]" onchange="updateQsProgress()" />
+          <div>
+            <div class="text-[11px] font-bold uppercase">01. WI-FI &amp; FIRMWARE</div>
+            <div class="text-[10px] text-muted mt-0.5">Connect on 2.4GHz and update firmware.</div>
+          </div>
+        </label>
+        <label class="bg-white border border-ink/15 rounded-2xl p-4 flex items-start gap-3 cursor-pointer hover:border-ink">
+          <input type="checkbox" class="qs-check mt-0.5 accent-[#ff7a18]" onchange="updateQsProgress()" />
+          <div>
+            <div class="text-[11px] font-bold uppercase">02. CONNECTION KEY</div>
+            <div class="text-[10px] text-muted mt-0.5">Copy key from handyfeeling.com. Keep private.</div>
+          </div>
+        </label>
+        <label class="bg-white border border-ink/15 rounded-2xl p-4 flex items-start gap-3 cursor-pointer hover:border-ink">
+          <input type="checkbox" class="qs-check mt-0.5 accent-[#ff7a18]" onchange="updateQsProgress()" />
+          <div>
+            <div class="text-[11px] font-bold uppercase">03. WATER-BASED LUBE</div>
+            <div class="text-[10px] text-muted mt-0.5">Warm sleeve &amp; apply generous lube inside.</div>
+          </div>
+        </label>
+        <label class="bg-white border border-ink/15 rounded-2xl p-4 flex items-start gap-3 cursor-pointer hover:border-ink">
+          <input type="checkbox" class="qs-check mt-0.5 accent-[#ff7a18]" onchange="updateQsProgress()" />
+          <div>
+            <div class="text-[11px] font-bold uppercase">04. LOAD .FUNSCRIPT</div>
+            <div class="text-[10px] text-muted mt-0.5">Use ScriptPlayer (PC) or DeoVR (VR headset).</div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- TAB 2: Interactive Stroke / Speed Simulator -->
+    <div id="tab-sim" class="tk-panel hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white border border-ink/15 rounded-2xl p-5">
+        <div class="space-y-5">
+          <div>
+            <div class="flex justify-between text-[10px] font-bold uppercase mb-2">
+              <span>STROKE RANGE</span>
+              <span id="sim-range-val">80%</span>
+            </div>
+            <input id="sim-range" type="range" min="20" max="100" value="80" class="zr-slider" oninput="updateSimLabels()" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] font-bold uppercase mb-2">
+              <span>SPEED</span>
+              <span id="sim-speed-val">45%</span>
+            </div>
+            <input id="sim-speed" type="range" min="10" max="100" value="45" class="zr-slider" oninput="updateSimLabels()" />
+          </div>
+          <div id="sim-tip" class="p-3 rounded-xl bg-paper border border-dashed border-ink/25 text-[10px] uppercase font-bold">
+            MODE: WARM-UP // STEADY RHYTHM
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-center bg-paper rounded-2xl p-4 border border-ink/10">
+          <div class="relative w-16 h-44 bg-white rounded-full border-2 border-ink flex items-center justify-center overflow-hidden">
+            <div id="sim-piston" class="w-12 h-10 rounded-full bg-accentWarm border-2 border-ink shadow-sm absolute"></div>
+          </div>
+          <div class="text-[9px] font-bold uppercase tracking-widest text-muted mt-2">LIVE PREVIEW</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Gear / Sleeves / Lube / Handsfree -->
+    <div id="tab-gear" class="tk-panel hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="bg-white border border-ink/15 rounded-2xl p-4">
+        <div class="text-[9px] font-bold uppercase text-accent">LUBE</div>
+        <div class="font-pixel text-xl font-bold mt-1">WATER-BASED</div>
+        <p class="text-[10px] text-muted uppercase mt-2">Safe on sleeves &amp; easy rinse. Skip silicone unless approved.</p>
+      </div>
+      <div class="bg-white border border-ink/15 rounded-2xl p-4">
+        <div class="text-[9px] font-bold uppercase text-accent">SLEEVES</div>
+        <div class="font-pixel text-xl font-bold mt-1">ROTATE TEXTURES</div>
+        <p class="text-[10px] text-muted uppercase mt-2">Wash with mild soap. Air dry fully. Light cornstarch if tacky.</p>
+      </div>
+      <div class="bg-white border border-ink/15 rounded-2xl p-4">
+        <div class="text-[9px] font-bold uppercase text-accent">MOUNT</div>
+        <div class="font-pixel text-xl font-bold mt-1">HANDS-FREE</div>
+        <p class="text-[10px] text-muted uppercase mt-2">Desk clamp or boom arm removes fatigue and boosts immersion.</p>
+      </div>
+    </div>
+
+    <!-- TAB 4: Troubleshooting Accordion -->
+    <div id="tab-faq" class="tk-panel hidden space-y-2">
+      <div class="acc-item bg-white border border-ink/15 rounded-2xl overflow-hidden">
+        <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3 flex items-center justify-between text-left text-[11px] font-bold uppercase cursor-pointer">
+          <span>WI-FI DROPS / WON'T CONNECT</span>
+          <span class="acc-plus text-base">+</span>
+        </button>
+        <div class="acc-body px-4 text-[10px] text-muted uppercase">
+          <div class="pb-3">Use a 2.4GHz Wi-Fi network (5GHz is usually unsupported). Unplug for 10 seconds to reboot.</div>
+        </div>
+      </div>
+
+      <div class="acc-item bg-white border border-ink/15 rounded-2xl overflow-hidden">
+        <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3 flex items-center justify-between text-left text-[11px] font-bold uppercase cursor-pointer">
+          <span>SCRIPT OUT OF SYNC</span>
+          <span class="acc-plus text-base">+</span>
+        </button>
+        <div class="acc-body px-4 text-[10px] text-muted uppercase">
+          <div class="pb-3">Adjust the Offset slider (±100 to ±250 ms) in ScriptPlayer or DeoVR until hits match video.</div>
+        </div>
+      </div>
+
+      <div class="acc-item bg-white border border-ink/15 rounded-2xl overflow-hidden">
+        <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3 flex items-center justify-between text-left text-[11px] font-bold uppercase cursor-pointer">
+          <span>MOTOR STRAINING OR STUTTERING</span>
+          <span class="acc-plus text-base">+</span>
+        </button>
+        <div class="acc-body px-4 text-[10px] text-muted uppercase">
+          <div class="pb-3">Add more water-based lube and loosen the strap slightly so the sleeve moves smoothly.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="mt-5 mb-2 px-4 py-4 rounded-full border border-ink/10 bg-paper flex flex-col sm:flex-row items-center justify-between gap-2 text-[9.5px] font-bold uppercase tracking-widest text-muted">
+    <span>© 2026 ZANEREVIEWS // ZR-1</span>
+    <button onclick="resetGate()" class="hover:text-ink underline underline-offset-4 cursor-pointer">
+      RESET GATE (DEMO)
+    </button>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT
+       ========================================================= -->
+  <script>
+    /**
+     * Real uploaded product images.
+     * Place these files in the same folder as index.html when deploying to Vercel.
+     */
+    const SLIDES = [
+      {
+        label: '01 / GUIDE — THE HANDY E-BOOK',
+        alt: 'The Handy E-Book Guide',
+        title: 'THE HANDY GUIDE',
+        image: '3D book.jpg'
+      },
+      {
+        label: '02 / LUBE — ORIGINAL WATER-BASED',
+        alt: 'Original Water-Based Lubricant Bottle',
+        title: 'ORIGINAL LUBE',
+        image: 'Original_Lube_02_Swirl_2048x204_v1-1-Photoroom.jpg'
+      },
+      {
+        label: '03 / DEVICE — THE HANDY',
+        alt: 'The Handy Device',
+        title: 'THE HANDY',
+        image: 'Handy_1_01_2048x2048_v01-Photoroom_2.jpg'
+      }
+    ];
+
+    // Build Carousel DOM dynamically from SLIDES array
+    const showcaseStage = document.getElementById('showcase-stage');
+    const showcaseDotsWrap = document.getElementById('showcase-dots');
+    const showcaseCounter = document.getElementById('showcase-counter');
+    const showcaseLabel = document.getElementById('showcase-label');
+    const showcaseContainer = document.getElementById('product-showcase');
+    let activeSlide = 0;
+    let carouselTimer = null;
+
+    function buildCarousel() {
+      showcaseStage.innerHTML = '';
+      showcaseDotsWrap.innerHTML = '';
+
+      SLIDES.forEach((slide, i) => {
+        const el = document.createElement('div');
+        el.className = 'showcase-slide' + (i === 0 ? ' active' : '');
+
+        const graphic = document.createElement('div');
+        graphic.className = 'showcase-graphic';
+
+        const img = document.createElement('img');
+        img.src = encodeURI(slide.image);
+        img.alt = slide.alt;
+        img.onerror = function () {
+          graphic.innerHTML = `
+            <div class="showcase-fallback">
+              <div class="text-[9px] font-bold uppercase tracking-widest text-accent">IMAGE FILE</div>
+              <div class="font-pixel text-xl font-bold text-ink">${slide.title}</div>
+              <div class="text-[9px] font-bold text-muted break-all">${slide.image}</div>
+            </div>
+          `;
+        };
+
+        graphic.appendChild(img);
+        el.appendChild(graphic);
+        showcaseStage.appendChild(el);
+
+        const dot = document.createElement('button');
+        dot.className = 'showcase-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Slide ${i + 1}`);
+        dot.onclick = () => goToSlide(i);
+        showcaseDotsWrap.appendChild(dot);
+      });
+    }
+
+    function renderSlide(idx) {
+      const slides = showcaseStage.querySelectorAll('.showcase-slide');
+      const dots = showcaseDotsWrap.querySelectorAll('.showcase-dot');
+      if (!slides.length) return;
+
+      activeSlide = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === activeSlide));
+      dots.forEach((d, i) => d.classList.toggle('active', i === activeSlide));
+
+      const num = String(activeSlide + 1).padStart(2, '0');
+      const total = String(slides.length).padStart(2, '0');
+      showcaseCounter.textContent = `${num} / ${total}`;
+      showcaseLabel.textContent = SLIDES[activeSlide].label;
+    }
+
+    function nextSlide() { renderSlide(activeSlide + 1); }
+    function prevSlide() { renderSlide(activeSlide - 1); }
+    function goToSlide(i) { renderSlide(i); startCarousel(); }
+    function startCarousel() {
+      stopCarousel();
+      carouselTimer = setInterval(nextSlide, 3500);
+    }
+    function stopCarousel() {
+      if (carouselTimer) clearInterval(carouselTimer);
+    }
+
+    showcaseContainer.addEventListener('mouseenter', stopCarousel);
+    showcaseContainer.addEventListener('mouseleave', startCarousel);
+
+    // 8-Language Dictionary
+    const I18N = {
+      en: { nav_info: 'INFO', nav_guide: 'GUIDE', nav_links: 'LINKS', nav_all: 'DISCOVER ALL PICKS', nav_vip: 'VIP', hero_status: 'UPDATED 2026', hero_left_title: 'HARDWARE LAB & LINKS', hero_left_sub: 'TESTED GEAR. ZERO FLUFF.', hero_cta: 'UNLOCK FREE GUIDE ↓', hero_right_sub: 'INTERACTIVE TOOLKIT', links_title: "ZANE'S PICKS", f_all: 'ALL', f_gear: 'GEAR', f_sites: 'SITES', f_care: 'CARE', vip_title: 'UNLOCK THE HANDY GUIDE', vip_sub: 'Instant browser unlock: quickstart, funscripts, live simulator & troubleshooting.', vip_btn: 'UNLOCK →' },
+      es: { nav_info: 'INFO', nav_guide: 'GUÍA', nav_links: 'ENLACES', nav_all: 'VER TODOS LOS PICKS', nav_vip: 'VIP', hero_status: 'ACTUALIZADO 2026', hero_left_title: 'LAB DE HARDWARE', hero_left_sub: 'PROBADO. SIN RELLENO.', hero_cta: 'DESBLOQUEAR GUÍA ↓', hero_right_sub: 'KIT INTERACTIVO', links_title: 'SELECCIÓN DE ZANE', f_all: 'TODO', f_gear: 'EQUIPO', f_sites: 'SITIOS', f_care: 'CUIDADO', vip_title: 'DESBLOQUEA LA GUÍA', vip_sub: 'Acceso inmediato: inicio rápido, funscripts y simulador en vivo.', vip_btn: 'ENTRAR →' },
+      fr: { nav_info: 'INFOS', nav_guide: 'GUIDE', nav_links: 'LIENS', nav_all: 'TOUTES LES SÉLECTIONS', nav_vip: 'VIP', hero_status: 'MIS À JOUR 2026', hero_left_title: 'LABO HARDWARE', hero_left_sub: 'TESTÉ. SANS BLABLA.', hero_cta: 'DÉBLOQUER LE GUIDE ↓', hero_right_sub: 'OUTIL INTERACTIF', links_title: 'CHOIX DE ZANE', f_all: 'TOUT', f_gear: 'MATÉRIEL', f_sites: 'SITES', f_care: 'SOIN', vip_title: 'DÉBLOQUEZ LE GUIDE', vip_sub: 'Accès instantané : démarrage, funscripts et simulateur.', vip_btn: 'OUVRIR →' },
+      de: { nav_info: 'INFO', nav_guide: 'GUIDE', nav_links: 'LINKS', nav_all: 'ALLE EMPFEHLUNGEN', nav_vip: 'VIP', hero_status: 'UPDATE 2026', hero_left_title: 'HARDWARE LABOR', hero_left_sub: 'GETESTET. KLAR. DIREKT.', hero_cta: 'GUIDE FREISCHALTEN ↓', hero_right_sub: 'INTERAKTIVES TOOLKIT', links_title: 'ZANES PICKS', f_all: 'ALLE', f_gear: 'GEAR', f_sites: 'SEITEN', f_care: 'PFLEGE', vip_title: 'HANDY GUIDE ÖFFNEN', vip_sub: 'Sofortiger Zugriff: Schnellstart, Funscripts & Simulator.', vip_btn: 'START →' },
+      pt: { nav_info: 'INFO', nav_guide: 'GUIA', nav_links: 'LINKS', nav_all: 'VER TODOS OS PICKS', nav_vip: 'VIP', hero_status: 'ATUALIZADO 2026', hero_left_title: 'LAB DE HARDWARE', hero_left_sub: 'TESTADO. DIRETO.', hero_cta: 'LIBERAR GUIA ↓', hero_right_sub: 'KIT INTERATIVO', links_title: 'PICKS DO ZANE', f_all: 'TUDO', f_gear: 'EQUIP.', f_sites: 'SITES', f_care: 'CUIDADO', vip_title: 'LIBERAR O GUIA', vip_sub: 'Acesso instantâneo: início rápido, funscripts e simulador.', vip_btn: 'ABRIR →' },
+      ja: { nav_info: '情報', nav_guide: 'ガイド', nav_links: 'リンク', nav_all: 'すべてのおすすめ', nav_vip: 'VIP', hero_status: '2026年版', hero_left_title: 'ハードウェアラボ', hero_left_sub: '厳選レビュー', hero_cta: 'ガイドを開く ↓', hero_right_sub: 'インタラクティブ', links_title: 'ZANEのおすすめ', f_all: 'すべて', f_gear: 'ギア', f_sites: 'サイト', f_care: 'ケア', vip_title: 'HANDYガイドを解除', vip_sub: 'ブラウザですぐに利用可能：設定、スクリプト、シミュレーター。', vip_btn: '解除 →' },
+      zh: { nav_info: '信息', nav_guide: '指南', nav_links: '链接', nav_all: '查看全部推荐', nav_vip: 'VIP', hero_status: '2026 更新', hero_left_title: '硬件实验室', hero_left_sub: '实测推荐 · 拒绝废话', hero_cta: '解锁免费指南 ↓', hero_right_sub: '交互工具箱', links_title: 'ZANE 严选', f_all: '全部', f_gear: '设备', f_sites: '网站', f_care: '护理', vip_title: '解锁 THE HANDY 指南', vip_sub: '立即在浏览器解锁：快速上手、脚本与模拟器。', vip_btn: '解锁 →' },
+      sv: { nav_info: 'INFO', nav_guide: 'GUIDE', nav_links: 'LÄNKAR', nav_all: 'SE ALLA VAL', nav_vip: 'VIP', hero_status: 'UPPDATERAD 2026', hero_left_title: 'HÅRDVARULABB & LÄNKAR', hero_left_sub: 'TESTAT. INGET SNACK.', hero_cta: 'LÅS UPP GUIDE ↓', hero_right_sub: 'INTERAKTIV VERKTYGSLÅDA', links_title: 'ZANES VAL', f_all: 'ALLA', f_gear: 'PRYLAR', f_sites: 'SAJTER', f_care: 'VÅRD', vip_title: 'LÅS UPP THE HANDY-GUIDEN', vip_sub: 'Låses upp direkt: snabbstart, funscripts, simulator & felsökning.', vip_btn: 'LÅS UPP →' }
+    };
+
+    function setLanguage(lang) {
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    // Link-in-Bio Filter
+    function filterLinks(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-white border border-ink/15 text-ink hover:border-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer';
+      });
+      btn.className = 'filter-btn active px-3.5 py-1.5 rounded-full bg-ink text-white text-[10px] font-bold uppercase tracking-wider cursor-pointer';
+
+      document.querySelectorAll('.link-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+
+    // Email Gate (localStorage)
+    const GATE_KEY = 'zr1_vip_email';
+    function renderGate() {
+      const saved = localStorage.getItem(GATE_KEY);
+      const locked = document.getElementById('gate-locked');
+      const unlocked = document.getElementById('gate-unlocked');
+      const toolkit = document.getElementById('section-toolkit');
+
+      if (saved) {
+        locked.classList.add('hidden');
+        unlocked.classList.remove('hidden');
+        toolkit.classList.remove('hidden');
+        document.getElementById('vip-email-display').textContent = `UNLOCKED FOR: ${saved.toUpperCase()}`;
+      } else {
+        locked.classList.remove('hidden');
+        unlocked.classList.add('hidden');
+        toolkit.classList.add('hidden');
+      }
+    }
+
+    function unlockToolkit(e) {
+      e.preventDefault();
+      const email = document.getElementById('vip-email-input').value.trim();
+      if (!email) return;
+      localStorage.setItem(GATE_KEY, email);
+      renderGate();
+      document.getElementById('section-toolkit').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetGate() {
+      localStorage.removeItem(GATE_KEY);
+      renderGate();
+    }
+
+    // Toolkit Tabs
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tk-tab').forEach(b => {
+        b.className = 'tk-tab px-3.5 py-1.5 rounded-full bg-white border border-ink/15 text-ink text-[10px] font-bold uppercase tracking-wider cursor-pointer';
+      });
+      btn.className = 'tk-tab active px-3.5 py-1.5 rounded-full bg-ink text-white text-[10px] font-bold uppercase tracking-wider cursor-pointer';
+
+      document.querySelectorAll('.tk-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + id).classList.remove('hidden');
+    }
+
+    // Quickstart Progress
+    function updateQsProgress() {
+      const checks = document.querySelectorAll('.qs-check');
+      const done = Array.from(checks).filter(c => c.checked).length;
+      document.getElementById('qs-progress-text').textContent = `${done} / ${checks.length}`;
+      document.getElementById('qs-progress-bar').style.width = `${(done / checks.length) * 100}%`;
+    }
+
+    // Live Stroke / Speed Simulator
+    let simPhase = 0;
+    let lastTime = performance.now();
+
+    function updateSimLabels() {
+      const range = parseInt(document.getElementById('sim-range').value, 10);
+      const speed = parseInt(document.getElementById('sim-speed').value, 10);
+      document.getElementById('sim-range-val').textContent = range + '%';
+      document.getElementById('sim-speed-val').textContent = speed + '%';
+
+      const tip = document.getElementById('sim-tip');
+      if (speed < 35) tip.textContent = 'MODE: TEASE // SLOW BUILD-UP';
+      else if (speed < 70) tip.textContent = 'MODE: EDGING // STEADY RHYTHM';
+      else tip.textContent = 'MODE: PEAK // HIGH INTENSITY';
+    }
+
+    function loopSim(now) {
+      const dt = (now - lastTime) / 1000;
+      lastTime = now;
+
+      const rangeEl = document.getElementById('sim-range');
+      const speedEl = document.getElementById('sim-speed');
+      const piston = document.getElementById('sim-piston');
+
+      if (rangeEl && speedEl && piston) {
+        const range = parseInt(rangeEl.value, 10) / 100;
+        const speed = parseInt(speedEl.value, 10) / 100;
+        simPhase += dt * (1.2 + speed * 8.5);
+        const offset = Math.sin(simPhase) * 60 * range;
+        piston.style.transform = `translateY(${offset}px)`;
+      }
+      requestAnimationFrame(loopSim);
+    }
+
+    // Boot
+    window.onload = function () {
+      buildCarousel();
+      renderSlide(0);
+      startCarousel();
+      renderGate();
+      updateQsProgress();
+      updateSimLabels();
+      requestAnimationFrame(loopSim);
+    };
+  </script>
+</body>
+</html>
